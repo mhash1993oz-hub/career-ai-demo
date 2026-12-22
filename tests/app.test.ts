@@ -53,7 +53,7 @@ describe("live mode", () => {
     const url = await start(live(generate));
     const response = await post(url, form({ targetRole: SAMPLE.targetRole, cvText: SAMPLE.cv, jobAd: SAMPLE.jobAd }));
     expect(response.status).toBe(200);
-    expect(((await response.json()) as ReviewResponse).review.checks).toHaveLength(14);
+    expect(((await response.json()) as ReviewResponse).review.checks).toHaveLength(17);
     const sent = JSON.parse(generate.mock.calls[0]![0].contents);
     expect(sent).toEqual({ targetRole: SAMPLE.targetRole, cv: SAMPLE.cv, jobAd: SAMPLE.jobAd });
   });

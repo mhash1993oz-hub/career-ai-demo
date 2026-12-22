@@ -34,7 +34,7 @@ describe("checkReview", () => {
   const checked = checkReview(DEMO_REVIEW, SAMPLE.cv, SAMPLE.jobAd);
 
   it("catches exactly the two false claims planted in the demo", () => {
-    expect(checked.checks).toHaveLength(14);
+    expect(checked.checks).toHaveLength(17);
     expect(checked.checks.filter((c) => !c.passed).map((c) => [c.id, c.newNumbers])).toEqual([
       ["strength-2", []],
       ["wording-1", ["25"]],
@@ -50,7 +50,7 @@ describe("checkReview", () => {
     const premium = { ...DEMO_REVIEW.premium, coverLetter: "" };
     const result = checkReview({ ...DEMO_REVIEW, premium }, SAMPLE.cv, "");
     expect(result.premium.coverLetter).toBeNull();
-    expect(result.checks).toHaveLength(13);
+    expect(result.checks).toHaveLength(16);
   });
   it("flags a pay figure that nobody supplied", () => {
     const premium = { ...DEMO_REVIEW.premium, payTips: ["Ask for $135,000 a year."] };

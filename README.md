@@ -6,6 +6,8 @@ AI (Artificial Intelligence) models are good at rewriting a CV. They are also go
 
 It is made for the person applying. It does not score, rank or select candidates for employers.
 
+This is a demonstration project. It is here to show the work, and it is not offered as a public service.
+
 ![Start page showing a claim found in a CV and a claim that is not](docs/screenshots/start.png)
 
 ## What it does
@@ -20,9 +22,21 @@ It is made for the person applying. It does not score, rank or select candidates
 
 The **free coaching** covers what to lead with, what the job asks for and your next steps.
 
-The **premium blueprint** covers a rewritten CV summary, a LinkedIn About section, clearer CV wording, a cover letter, types of employer to try, pay discussion tips and a learning plan. It is open in this version so visitors can see all of it, and the project contains no payment code.
+The **premium blueprint** covers a rewritten CV summary, a LinkedIn About section, clearer CV wording, a cover letter, types of employer to try, pay discussion tips, a learning plan and the WA (Western Australia) mining report below. It is open in this version so visitors can see all of it, and the project contains no payment code.
 
 ![Premium blueprint with one invented number flagged](docs/screenshots/premium.png)
+
+## The WA mining report
+
+![WA mining report with three skills, average pay and how mining uses each one](docs/screenshots/mining.png)
+
+The report finds up to three skills in your CV that WA mining needs. For each one it shows the proof in your CV, average pay in Perth, how mining uses it and your next move. Charts compare published pay ranges, weekly mining pay since 2021, positions on WA mine sites and which minerals are adding jobs.
+
+The AI picks the skills and suggests the next move. It never writes a market figure. Those are kept in one file, `shared/market.ts`, and each one names the page it came from. They were read on 22 December 2026 and do not update by themselves.
+
+![Pay ranges and job trends, each with its source](docs/screenshots/trends.png)
+
+Sources include the Australian Bureau of Statistics, the WA Department of Mines, Petroleum and Exploration, three salary sites and a Perth recruiter's guide. Where salary sources disagree, the report shows each range instead of picking one.
 
 ## Try it in demo mode
 
@@ -62,8 +76,9 @@ flowchart LR
 | AI call | `server/advisor.ts` | Instructions, time limit and error handling |
 | File reading | `server/readCv.ts` | Turns PDF, DOCX and TXT into text |
 | Web server | `server/app.ts` | Input limits, request limits and safe error messages |
+| Market figures | `shared/market.ts` | Pay and job figures for WA mining, each with its source |
 | Made up sample | `shared/demo.ts` | The CV, job ad and prewritten answer used in demo mode |
-| Page | `src/` | Start page, coaching and premium blueprint, built with React |
+| Page | `src/` | Start page, coaching, premium blueprint and mining report, built with React |
 
 ## Safety choices
 
@@ -81,7 +96,8 @@ flowchart LR
 4. A quote the model has slightly reworded is flagged even when the meaning is right. This is deliberate.
 5. Scanned PDFs have no text to read, so those CVs must be pasted in.
 6. To sell the premium part, the server must hold it back until the payment provider confirms payment. Hiding it in the browser is not enough.
-7. There is no login. Add one, and a spending limit on the key, before hosting live mode for the public.
+7. The market figures are a snapshot. Salary sites use small samples, and the weekly mining figure covers all of Australia because the source does not give one for WA alone.
+8. There is no login. Add one, and a spending limit on the key, before hosting live mode for the public.
 
 ## Tests
 
@@ -90,7 +106,7 @@ npm test
 npm run typecheck
 ```
 
-The tests cover the evidence check, bad files, bad model answers, request limits and key leaks. They use a stand in for Gemini, so they need no key.
+The tests cover the evidence check, the order of the market figures, bad files, bad model answers, request limits and key leaks. They use a stand in for Gemini, so they need no key.
 
 ## About
 

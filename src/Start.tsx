@@ -1,18 +1,23 @@
+import type { ReactNode } from "react";
+import { SKILLS } from "../shared/market.ts";
 import type { AppInfo } from "../shared/review.ts";
+import { ALL_SKILLS, averagePay, thousands } from "./Charts.tsx";
 import { CvForm } from "./CvForm.tsx";
 import { CvPaper } from "./CvPaper.tsx";
 import { Header } from "./Header.tsx";
 import { Icon } from "./Icon.tsx";
+import type { View } from "./Result.tsx";
 
 interface Props {
   info: AppInfo | null;
   busy: boolean;
   error: string;
-  onSubmit: (form: FormData) => void;
+  onSubmit: (form: FormData, view?: View) => void;
 }
 
 const FREE = ["What to lead with", "What the job asks for, line by line", "Your next steps"];
 const PREMIUM = [
+  "Your WA mining pay and jobs report",
   "Your CV summary, rewritten",
   "Your LinkedIn About section",
   "Clearer wording for your CV",
@@ -55,6 +60,37 @@ function HeroPicture() {
   );
 }
 
+/** A first look at the WA mining report, using the same figures as the report itself. */
+function EarningsPreview({ children }: { children: ReactNode }) {
+  const most = averagePay(ALL_SKILLS[0]!);
+  return (
+    <section className="band earnings">
+      <div>
+        <h2>See how your skills pay off in WA mining</h2>
+        <p>
+          The report finds up to three skills in your CV that WA mining needs. It shows how mine sites use them, average
+          Perth pay and where the jobs are growing. Every market figure links to its source.
+        </p>
+        {children}
+      </div>
+      <div>
+        <h3>Average yearly pay in Perth, all industries</h3>
+        <ul>
+          {ALL_SKILLS.map((id) => (
+            <li key={id}>
+              <span>
+                {SKILLS[id].name} <small>{SKILLS[id].role}</small>
+              </span>
+              <span className="pay-bar" style={{ width: `${(averagePay(id) / most) * 100}%` }} />
+              <b>{thousands(averagePay(id))}</b>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function Start({ info, busy, error, onSubmit }: Props) {
   const demo = info?.mode === "demo";
 
@@ -75,8 +111,8 @@ export function Start({ info, busy, error, onSubmit }: Props) {
                   See Alex's coaching <Icon name="arrow" />
                 </button>
                 <p className="small">
-                  Alex is made up. The advice is prewritten and no AI model is called. The evidence check is real, and
-                  two false claims are planted for it to catch.
+                  This is a demonstration. Alex is made up and the advice is prewritten, so no AI model is called. The
+                  evidence check is real, and two false claims are planted for it to catch.
                 </p>
               </>
             )}
@@ -96,6 +132,14 @@ export function Start({ info, busy, error, onSubmit }: Props) {
       </div>
 
       {info?.mode === "live" && <CvForm busy={busy} error={error} onSubmit={onSubmit} />}
+
+      <EarningsPreview>
+        {demo && (
+          <button className="primary" disabled={busy} onClick={() => onSubmit(new FormData(), "mining")}>
+            Open Alex's mining report <Icon name="arrow" />
+          </button>
+        )}
+      </EarningsPreview>
 
       {demo && (
         <section className="band inputs">

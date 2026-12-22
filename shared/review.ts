@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SKILL_IDS } from "./market.ts";
 
 export const LIMITS = {
   cvCharacters: 20_000,
@@ -31,6 +32,17 @@ export const ReviewSchema = z.object({
     .max(8),
   nextSteps: z.array(z.string()).max(5),
   premium: z.object({
+    earningSkills: z
+      .array(
+        z.object({
+          skill: z.enum(SKILL_IDS).describe("planning: planning maintenance work. reporting: turning records into reports. joining: combining data from separate systems."),
+          evidence: z.string().describe("Words copied exactly from the CV that show this skill."),
+          readiness: z.enum(["ready", "close", "learn"]).describe("ready: could use it in a new job now. close: needs one project to prove it. learn: needs training first."),
+          nextMove: z.string().describe("One or two sentences on what to do next to be paid for this skill. No pay figures."),
+        }),
+      )
+      .max(SKILL_IDS.length)
+      .describe("Skills useful in Western Australian mining that the CV really shows, each used once. An empty list if it shows none."),
     cvSummary: z.string().describe("A confident, grounded CV profile of three or four sentences."),
     linkedinAbout: z.string().describe("A LinkedIn About section in the first person."),
     improvedBullets: z
@@ -61,7 +73,7 @@ export interface Span {
 /** The result of comparing one claim with the CV. */
 export interface Check {
   id: string;
-  part: "coaching" | "premium";
+  part: "coaching" | "premium" | "mining";
   label: string;
   passed: boolean;
   note: string;
@@ -83,6 +95,7 @@ export interface CheckedReview {
   requirements: (Review["requirements"][number] & { check: Check | null })[];
   nextSteps: string[];
   premium: {
+    earningSkills: (Premium["earningSkills"][number] & { check: Check })[];
     cvSummary: CheckedText;
     linkedinAbout: CheckedText;
     improvedBullets: (Premium["improvedBullets"][number] & { check: Check })[];

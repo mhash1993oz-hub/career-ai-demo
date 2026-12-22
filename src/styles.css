@@ -284,7 +284,7 @@ footer .band { padding-block: 26px; }
   .wording > p:nth-child(2) { padding-left: 20px; }
   .wording > p > span { display: block; position: static !important; }
   .asks li { grid-template-columns: minmax(0, 1fr); }
-  [role="tablist"] { gap: 18px; font-size: 0.95rem; }
+  [role="tablist"] { gap: 14px; font-size: 0.9rem; }
   .paper { padding: 24px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {

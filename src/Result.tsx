@@ -5,9 +5,10 @@ import { CvPaper } from "./CvPaper.tsx";
 import { EvidenceMeter } from "./EvidenceMeter.tsx";
 import { Header } from "./Header.tsx";
 import { Icon } from "./Icon.tsx";
+import { MiningReport } from "./MiningReport.tsx";
 import { Premium } from "./Premium.tsx";
 
-type View = "coaching" | "premium" | "cv";
+export type View = Check["part"] | "cv";
 
 /** Passed down so any claim can light up its words in the CV. */
 export interface Trace {
@@ -17,9 +18,15 @@ export interface Trace {
 
 const canPrint = window.self === window.top;
 
-export function Result({ result, onRestart }: { result: ReviewResponse; onRestart: () => void }) {
+interface Props {
+  result: ReviewResponse;
+  startAt: View;
+  onRestart: () => void;
+}
+
+export function Result({ result, startAt, onRestart }: Props) {
   const { review, cv, mode, targetRole } = result;
-  const [view, setView] = useState<View>("coaching");
+  const [view, setView] = useState<View>(startAt);
   const [active, setActive] = useState<string | null>(null);
   const goTo = useRef<string | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -85,12 +92,14 @@ export function Result({ result, onRestart }: { result: ReviewResponse; onRestar
         </div>
         <div className="advice">
           <div role="tablist" aria-label="Your results">
-            {tab("coaching", "Free coaching")}
-            {tab("premium", "Premium blueprint")}
+            {tab("coaching", "Coaching")}
+            {tab("premium", "Blueprint")}
+            {tab("mining", "WA mining report")}
             {tab("cv", "Your CV")}
           </div>
           <Coaching review={review} trace={trace} />
           <Premium premium={review.premium} trace={trace} />
+          <MiningReport skills={review.premium.earningSkills} />
         </div>
       </main>
     </>

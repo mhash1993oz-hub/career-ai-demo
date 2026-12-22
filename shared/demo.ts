@@ -91,6 +91,26 @@ export const DEMO_REVIEW: Review = {
     "Add one measured result to the Sample Mining Services role, if you have a figure you can prove.",
   ],
   premium: {
+    earningSkills: [
+      {
+        skill: "planning",
+        evidence: "Planned weekly work for a fleet of 42 haul trucks.",
+        readiness: "ready",
+        nextMove: "Name the maintenance system you used. If you have planned a shutdown, add it. Perth planner adverts often mention SAP (a common maintenance system) and shutdown work.",
+      },
+      {
+        skill: "reporting",
+        evidence: "Built an Excel report that tracks planned against actual service hours.",
+        readiness: "close",
+        nextMove: "Rebuild this report in Power BI with made up data, so you can open it and explain it in an interview.",
+      },
+      {
+        skill: "joining",
+        evidence: "Did the monthly parts report by hand from three different systems.",
+        readiness: "learn",
+        nextMove: "Learn SQL (the language used to pull data from databases), then automate one report like this from start to finish.",
+      },
+    ],
     cvSummary:
       "Maintenance planner with seven years in heavy equipment workshops and a habit of keeping records that people can trust. Plans weekly work for a fleet of 42 haul trucks and built the Excel report that tracks planned against actual service hours. Now moving from planning the work to analysing the data behind it.",
     linkedinAbout:
@@ -120,7 +140,7 @@ Alex Example`,
       { type: "Maintenance software providers", why: "They need people who can explain workshop data to customers." },
     ],
     payTips: [
-      "Check current pay for this role in at least two published salary guides before the interview.",
+      "Take the pay ranges from your WA mining report, then check them against current adverts before the interview.",
       "Ask whether the offer includes superannuation, so you compare offers on the same basis.",
       "Lead with your planned against actual report, because it is the closest match to the job.",
     ],

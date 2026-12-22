@@ -1,3 +1,4 @@
+import { SKILLS } from "./market.ts";
 import type { Check, CheckedReview, Review, Span } from "./review.ts";
 
 /**
@@ -55,10 +56,10 @@ export function checkReview(review: Review, cv: string, jobAd: string): CheckedR
     return check;
   };
 
-  const checkQuote = (id: string, label: string, quote: string) => {
+  const checkQuote = (id: string, label: string, quote: string, part: Check["part"] = "coaching") => {
     const span = findQuote(quote, cv);
     const note = span ? "Found in your CV" : "Not in your CV. Leave it out unless you can prove it.";
-    return record({ id, part: "coaching", label, passed: span !== null, note, span, newNumbers: [] });
+    return record({ id, part, label, passed: span !== null, note, span, newNumbers: [] });
   };
 
   const numberNote = (found: string[]) =>
@@ -81,6 +82,10 @@ export function checkReview(review: Review, cv: string, jobAd: string): CheckedR
   }));
 
   const { premium } = review;
+  const earningSkills = premium.earningSkills.map((item, i) => ({
+    ...item,
+    check: checkQuote(`earn-${i}`, SKILLS[item.skill].name, item.evidence, "mining"),
+  }));
   const cvSummary = checkText("cv-summary", "Your CV summary", premium.cvSummary);
   const linkedinAbout = checkText("linkedin", "Your LinkedIn About section", premium.linkedinAbout);
   const improvedBullets = premium.improvedBullets.map((item, i) => {
@@ -105,7 +110,7 @@ export function checkReview(review: Review, cv: string, jobAd: string): CheckedR
     strengths,
     requirements,
     nextSteps: review.nextSteps,
-    premium: { ...premium, cvSummary, linkedinAbout, improvedBullets, coverLetter, payTips },
+    premium: { ...premium, earningSkills, cvSummary, linkedinAbout, improvedBullets, coverLetter, payTips },
     checks,
   };
 }

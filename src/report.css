@@ -1,0 +1,160 @@
+/* Start page: a first look at the report */
+.earnings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px clamp(32px, 6vw, 96px); align-items: center; }
+.earnings h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; }
+.earnings p { margin: 16px 0 26px; max-width: 36em; }
+.earnings li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: end; padding-top: 18px; }
+.earnings small { color: var(--grey); font-size: 0.9rem; margin-left: 6px; }
+.earnings b { grid-row: 1; grid-column: 2; font-weight: 600; font-size: 1.7rem; line-height: 1; letter-spacing: -0.02em; }
+.pay-bar { grid-column: 1 / -1; height: 14px; border-radius: 0 4px 4px 0; background: var(--mark-strong); }
+.earnings li:first-child .pay-bar { background: var(--blue); }
+
+/* WA mining report: uses the full width, so the CV column is hidden while it is open. */
+[data-view="mining"] { grid-template-columns: minmax(0, 1fr); }
+[data-view="mining"] .source { display: none; }
+[data-view="mining"] #mining { display: grid; gap: clamp(40px, 5vw, 64px); }
+.report h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 600; }
+.report h2 { margin-bottom: 8px; }
+.cite { font-size: 0.88rem; }
+
+.report-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px clamp(32px, 6vw, 96px); align-items: end; }
+.report-top h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -0.022em; margin-bottom: 16px; }
+.report-top p { font-size: 1.08rem; max-width: 36em; }
+.report-top dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0; }
+.report-top dl div { display: flex; flex-direction: column; border-top: 3px solid var(--blue); padding-top: 14px; }
+.report-top dd { margin: 0; color: var(--grey); font-size: 0.95rem; }
+.report-top dt { font-size: 0.95rem; }
+.report-top dt + dd { margin: 4px 0; font-size: clamp(2.1rem, 3.6vw, 3rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.025em; color: var(--ink); }
+
+/* The three skills share rows, so pay, proof and next moves line up across the page. */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); gap: 0 clamp(20px, 2.4vw, 36px); margin-top: 24px; }
+.skill { display: grid; grid-template-rows: subgrid; grid-row: span 5; gap: 18px; padding: 26px 26px 0; background: var(--white); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.skill h3 { font-size: 1.28rem; line-height: 1.25; }
+.skill .pay { color: var(--grey); }
+.skill .pay strong { display: block; font-size: 2.7rem; line-height: 1; letter-spacing: -0.03em; color: var(--blue); margin-bottom: 6px; }
+.skill .status { margin: 0 0 8px; font-weight: 600; }
+.skill .status.missing { color: var(--blue); }
+.skill blockquote { margin: 0 0 6px; }
+.skill > div > p + p { margin-top: 10px; }
+.skill .next { margin: 0 -26px; padding: 18px 26px 24px; background: var(--ink); color: var(--white); }
+.none { margin-top: 14px; color: var(--grey); }
+
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: clamp(20px, 2.6vw, 36px); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); }
+.pair .card { display: flex; flex-direction: column; }
+.pair .card > .small:last-child { margin-top: auto; padding-top: 18px; }
+.pair h2, .card h2 { font-size: 1.35rem; }
+
+/* Shared chart parts */
+.tip {
+  position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  display: none; width: max-content; max-width: 260px; padding: 9px 13px; border-radius: 6px;
+  background: var(--ink); color: var(--white); font-size: 0.88rem; line-height: 1.45; pointer-events: none;
+}
+.tip > * { display: block; }
+:hover > .tip, :focus-visible > .tip, .range:hover .tip, .range:focus-visible .tip { display: block; }
+
+/* Pay ranges */
+.ranges { margin-top: 24px; }
+.range-group { padding: 14px 0; border-top: 1px solid var(--line); }
+.range-group h4 { font-size: 1.05rem; }
+.range { display: grid; grid-template-columns: 190px minmax(0, 1fr) 92px; gap: 20px; align-items: center; min-height: 32px; border-radius: 4px; }
+.range-source, .range-value { color: var(--grey); font-size: 0.93rem; line-height: 1.25; }
+.range-value { text-align: right; font-variant-numeric: tabular-nums; }
+.main .range-source { color: var(--ink); }
+.main .range-value { color: var(--ink); font-weight: 600; font-size: 1.15rem; }
+.track { position: relative; height: 18px; }
+.track .span { position: absolute; top: 4px; bottom: 4px; border-radius: 4px; background: var(--line); }
+.track .dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--grey); box-shadow: 0 0 0 2px var(--white); }
+.main .span { top: 2px; bottom: 2px; background: var(--mark-strong); }
+.main .dot { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--blue); }
+.range.axis { min-height: 0; border-top: 1px solid var(--field); color: var(--grey); font-size: 0.88rem; padding-top: 6px; }
+.axis .track > span { position: absolute; transform: translateX(-50%); }
+.axis .track > span:last-child { transform: translateX(-100%); }
+
+/* Weekly pay lines */
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 14px; font-size: 0.93rem; }
+.legend li::before { content: ""; display: inline-block; width: 20px; height: 3px; margin-right: 8px; vertical-align: 0.28em; border-radius: 2px; background: var(--series); }
+.mining { --series: var(--blue); }
+.wa { --series: var(--ink); }
+.australia { --series: #8a94a6; }
+.plot { position: relative; height: 290px; margin: 10px 64px 30px 56px; }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot polyline { fill: none; stroke: var(--series); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.plot polyline.mining { stroke-width: 3.5; }
+.grid { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--line); text-indent: -56px; line-height: 0; font-size: 0.85rem; color: var(--grey); }
+.end { position: absolute; left: 100%; transform: translate(-5px, -50%); display: flex; align-items: center; gap: 7px; font-size: 0.93rem; font-weight: 600; line-height: 1; }
+.end::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--series); box-shadow: 0 0 0 2px var(--white); }
+.hit { position: absolute; top: 0; bottom: 0; width: 18%; transform: translateX(-50%); }
+.hit:hover, .hit:focus-visible { background: linear-gradient(var(--field), var(--field)) no-repeat center / 1px 100%; }
+.hit .tick { position: absolute; top: calc(100% + 8px); left: 0; right: 0; text-align: center; font-size: 0.85rem; color: var(--grey); }
+.hit .tip { bottom: auto; top: 8px; }
+.hit:nth-last-child(-n + 2) .tip { left: auto; right: 50%; transform: none; }
+
+/* Positions by year */
+.columns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 22px 0 0; padding: 0; list-style: none; color: var(--grey); font-size: 0.9rem; text-align: center; }
+.stack { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 286px; margin-bottom: 8px; border-bottom: 1px solid var(--field); }
+.stack b { font-weight: 400; margin-bottom: 6px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.column { flex: none; width: 24px; border-radius: 4px 4px 0 0; background: var(--mark-strong); }
+.columns li:last-child .column { background: var(--blue); }
+.columns li:last-child b { font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+
+/* Change by mineral */
+.changes { margin-top: 18px; }
+.changes li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.mineral { color: var(--grey); font-size: 0.9rem; line-height: 1.3; }
+.mineral strong { display: block; color: var(--ink); font-size: 1.05rem; }
+.swing { position: relative; height: 36px; }
+.swing .zero { position: absolute; top: -14px; bottom: -14px; width: 1px; background: var(--field); }
+.swing .bar { position: absolute; top: 8px; bottom: 8px; border-radius: 0 4px 4px 0; background: var(--blue); }
+.swing .bar.down { border-radius: 4px 0 0 4px; background: var(--grey); }
+.swing b { position: absolute; top: 50%; transform: translateY(-50%); margin-left: 10px; white-space: nowrap; font-weight: 600; font-size: 0.95rem; }
+
+.aim .steps { margin-top: 18px; }
+.aim { padding: clamp(8px, 2.6vw, 36px) 0; }
+
+.sources > p { max-width: 46em; }
+.sources ul { columns: 2; column-gap: clamp(28px, 4vw, 56px); margin-top: 22px; }
+.sources li { break-inside: avoid; padding: 12px 0; border-top: 1px solid var(--line); font-size: 0.93rem; line-height: 1.45; }
+.sources li > * { display: block; }
+.sources li span { color: var(--grey); }
+.figures { margin-top: 18px; }
+.figures summary { cursor: pointer; color: var(--blue); font-weight: 600; }
+.figures table { width: 100%; margin: 18px 0; border-collapse: collapse; font-size: 0.93rem; font-variant-numeric: tabular-nums; }
+.figures caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+.figures th, .figures td { text-align: left; font-weight: 400; padding: 7px 14px 7px 0; border-top: 1px solid var(--line); }
+.figures th { color: var(--grey); }
+
+@media (max-width: 900px) {
+  .report-top, .pair, .earnings { grid-template-columns: minmax(0, 1fr); }
+  .skills { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 20px; }
+  .skill { grid-template-rows: none; grid-row: auto; }
+  .sources ul { columns: 1; }
+}
+@media (max-width: 560px) {
+  .report-top dl { gap: 16px; }
+  .range { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 6px 0; }
+  .range .track { grid-column: 1 / -1; grid-row: 2; }
+  .range.axis > span:not(.track) { display: none; }
+  .plot { margin-left: 50px; margin-right: 58px; height: 230px; }
+  .grid { text-indent: -50px; }
+  .columns { font-size: 0.8rem; }
+  .columns li:last-child b { font-size: 0.86rem; }
+  .stack { height: 230px; }
+  .changes li { grid-template-columns: 1fr; gap: 6px; }
+  .swing .zero { top: 0; }
+  .figures { overflow-x: auto; }
+}
+@media print {
+  .sources ul { columns: 2; }
+  .sources li { font-size: 8.5pt; padding: 5pt 0; }
+  [data-view] #mining { break-before: page; }
+  .report .tip { display: none; }
+  .skills { display: block; }
+  .skill, .card, .aim, .sources li, .report-top { break-inside: avoid; }
+  .skill, .card, .aim, .report-top { margin-bottom: 14pt; }
+  .skill { display: block; padding-top: 14pt; }
+  .skill > * { margin-bottom: 8pt; }
+  .skill .next { margin-bottom: 0; }
+  .pair { display: block; }
+  .figures { display: none; }
+}
