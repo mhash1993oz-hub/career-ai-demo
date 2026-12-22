@@ -1,79 +1,117 @@
+import { useState } from "react";
 import type { CheckedReview, CheckedText } from "../shared/review.ts";
-import { Check } from "./Check.tsx";
+import { Evidence } from "./Evidence.tsx";
+import { Icon } from "./Icon.tsx";
+import type { Trace } from "./Result.tsx";
 
-const newNumberWarning = (numbers: string[]) => `Contains a number that is not in your CV or the job ad: ${numbers.join(", ")}`;
-
-function DraftText({ title, draft }: { title: string; draft: CheckedText }) {
-  if (!draft.text) return null;
+function CopyButton({ text }: { text: string }) {
+  const [label, setLabel] = useState("Copy");
+  async function copy() {
+    const copied = await navigator.clipboard.writeText(text).then(
+      () => true,
+      () => false,
+    );
+    setLabel(copied ? "Copied" : "Select the text to copy it");
+    setTimeout(() => setLabel("Copy"), 2500);
+  }
   return (
-    <>
-      <h3>{title}</h3>
-      <article className="card">
-        <p className="draft">{draft.text}</p>
-        <Check ok={draft.newNumbers.length === 0} good="No new numbers added" bad={newNumberWarning(draft.newNumbers)} />
-      </article>
-    </>
+    <button className="text copy" onClick={copy}>
+      <Icon name="copy" /> <span role="status">{label}</span>
+    </button>
   );
 }
 
-export function Premium({ premium }: { premium: CheckedReview["premium"] }) {
+/** Marks numbers that are not in the CV or job ad, so they stand out in the text itself. */
+function MarkedText({ text, numbers }: { text: string; numbers: string[] }) {
+  return text
+    .split(/(\d+(?:[.,]\d+)*)/)
+    .map((part, i) => (numbers.includes(part.replace(/,/g, "")) ? <del key={i}>{part}</del> : part));
+}
+
+function Draft({ title, draft, trace, letter }: { title: string; draft: CheckedText; trace: Trace; letter?: boolean }) {
   return (
-    <section className="premium">
+    <section id={draft.check.id}>
       <h2>
-        Premium blueprint <span className="badge">Open to view</span>
+        {title} <CopyButton text={draft.text} />
       </h2>
-      <p>
-        In a paid product, this section would unlock after payment. It is open here so you can see all of it. No payment
-        is taken.
+      <div className={letter ? "draft letter" : "draft"}>
+        <MarkedText text={draft.text} numbers={draft.check.newNumbers} />
+      </div>
+      <Evidence check={draft.check} trace={trace} />
+    </section>
+  );
+}
+
+export function Premium({ premium, trace }: { premium: CheckedReview["premium"]; trace: Trace }) {
+  return (
+    <div role="tabpanel" id="premium" aria-labelledby="tab-premium">
+      <p className="opened">
+        <strong>Everything in the premium blueprint is open here.</strong> In a paid product this part would unlock after
+        payment. No payment is taken.
       </p>
 
-      <DraftText title="Your CV summary, rewritten" draft={premium.cvSummary} />
-      <DraftText title="Your LinkedIn About section" draft={premium.linkedinAbout} />
+      <Draft title="Your CV summary, rewritten" draft={premium.cvSummary} trace={trace} />
+      <Draft title="Your LinkedIn About section" draft={premium.linkedinAbout} trace={trace} />
 
-      <h3>Clearer wording for your CV</h3>
-      {premium.improvedBullets.map((item) => (
-        <article key={item.original} className="card">
-          <p className="before">Before: {item.original}</p>
-          <p>
-            <strong>After:</strong> {item.improved}
-          </p>
-          <Check
-            ok={item.originalFound && item.newNumbers.length === 0}
-            good="Original line found and no new numbers added"
-            bad={item.originalFound ? newNumberWarning(item.newNumbers) : "The original line was not found in your CV"}
-          />
-        </article>
-      ))}
-
-      <DraftText title="Your draft cover letter" draft={premium.coverLetter} />
-
-      <h3>Types of employer to try</h3>
-      <ul>
-        {premium.employerTypes.map((item) => (
-          <li key={item.type}>
-            <strong>{item.type}.</strong> {item.why}
-          </li>
+      <section>
+        <h2>Clearer wording for your CV</h2>
+        {premium.improvedBullets.map((item) => (
+          <article
+            key={item.check.id}
+            id={item.check.id}
+            className={trace.active === item.check.id ? "wording active" : "wording"}
+          >
+            <p>
+              <span>Now</span> {item.original}
+            </p>
+            <p>
+              <span>Suggested</span> <MarkedText text={item.improved} numbers={item.check.newNumbers} />
+            </p>
+            <Evidence check={item.check} trace={trace} />
+          </article>
         ))}
-      </ul>
+      </section>
 
-      <h3>Preparing for your pay discussion</h3>
-      <ul>
-        {premium.payTips.map((tip) => (
-          <li key={tip.text}>
-            {tip.text}
-            {tip.newNumbers.length > 0 && <Check ok={false} good="" bad={newNumberWarning(tip.newNumbers)} />}
-          </li>
-        ))}
-      </ul>
+      {premium.coverLetter && <Draft title="Your cover letter" draft={premium.coverLetter} trace={trace} letter />}
 
-      <h3>Your learning plan</h3>
-      <ul>
-        {premium.learningPlan.map((item) => (
-          <li key={item.skill}>
-            <strong>{item.skill}.</strong> {item.how}
-          </li>
-        ))}
-      </ul>
-    </section>
+      <section>
+        <h2>Types of employer to try</h2>
+        <ul className="employers">
+          {premium.employerTypes.map((item) => (
+            <li key={item.type}>
+              <h3>{item.type}</h3>
+              <p>{item.why}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Preparing for your pay discussion</h2>
+        <ul className="ticks">
+          {premium.payTips.map((tip) => (
+            <li key={tip.check.id} id={tip.check.id}>
+              <Icon name="tick" />
+              <div>
+                <MarkedText text={tip.text} numbers={tip.check.newNumbers} />
+                {!tip.check.passed && <Evidence check={tip.check} trace={trace} />}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Your learning plan</h2>
+        <ol className="steps">
+          {premium.learningPlan.map((item) => (
+            <li key={item.skill}>
+              <h3>{item.skill}</h3>
+              <p>{item.how}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
   );
 }

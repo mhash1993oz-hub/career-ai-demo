@@ -1,22 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { checkReview, newNumbers, quoteFound } from "../server/check.ts";
-import { DEMO_REVIEW, SAMPLE } from "../server/demo.ts";
+import { checkReview, findQuote, newNumbers } from "../shared/check.ts";
+import { DEMO_REVIEW, SAMPLE } from "../shared/demo.ts";
 
-const CV = "Planned weekly work for a fleet of\n42 haul trucks. Saved $1,200 a month.";
+const CV = "\u2022 Planned weekly work for a fleet of\n  42 haul trucks. Saved $1,200 a month.";
 
-describe("quoteFound", () => {
-  it("finds a quote despite different spacing, case and quote marks", () => {
-    expect(quoteFound('"planned weekly work for a FLEET of 42 haul trucks"', CV)).toBe(true);
+describe("findQuote", () => {
+  it("finds a quote despite different spacing, case and quote marks, and points to the original words", () => {
+    const span = findQuote('"planned weekly work for a FLEET of 42 haul trucks."', CV);
+    expect(CV.slice(span!.start, span!.end)).toBe("Planned weekly work for a fleet of\n  42 haul trucks");
   });
   it("rejects a claim that is not in the CV", () => {
-    expect(quoteFound("Managed a team of twelve", CV)).toBe(false);
+    expect(findQuote("Managed a team of twelve", CV)).toBeNull();
   });
   it("rejects a quote with a changed number", () => {
-    expect(quoteFound("Planned weekly work for a fleet of 52 haul trucks", CV)).toBe(false);
+    expect(findQuote("Planned weekly work for a fleet of 52 haul trucks", CV)).toBeNull();
   });
   it("rejects empty and very short quotes", () => {
-    expect(quoteFound("", CV)).toBe(false);
-    expect(quoteFound("work", CV)).toBe(false);
+    expect(findQuote("", CV)).toBeNull();
+    expect(findQuote("work", CV)).toBeNull();
   });
 });
 
@@ -33,18 +34,27 @@ describe("checkReview", () => {
   const checked = checkReview(DEMO_REVIEW, SAMPLE.cv, SAMPLE.jobAd);
 
   it("catches exactly the two false claims planted in the demo", () => {
-    expect(checked.checks).toEqual({ total: 14, passed: 12 });
-    expect(checked.strengths.filter((s) => !s.evidenceFound).map((s) => s.title)).toEqual(["You cut equipment downtime"]);
-    expect(checked.premium.improvedBullets.flatMap((b) => b.newNumbers)).toEqual(["25"]);
+    expect(checked.checks).toHaveLength(14);
+    expect(checked.checks.filter((c) => !c.passed).map((c) => [c.id, c.newNumbers])).toEqual([
+      ["strength-2", []],
+      ["wording-1", ["25"]],
+    ]);
+  });
+  it("gives every check its own id", () => {
+    expect(new Set(checked.checks.map((c) => c.id)).size).toBe(checked.checks.length);
   });
   it("does not count missing requirements as failed claims", () => {
-    const before = checkReview(DEMO_REVIEW, SAMPLE.cv, SAMPLE.jobAd).checks;
-    const requirements = DEMO_REVIEW.requirements.filter((r) => r.status !== "missing");
-    expect(checkReview({ ...DEMO_REVIEW, requirements }, SAMPLE.cv, SAMPLE.jobAd).checks).toEqual(before);
+    expect(checked.requirements.find((r) => r.status === "missing")!.check).toBeNull();
+  });
+  it("skips the cover letter when there is none", () => {
+    const premium = { ...DEMO_REVIEW.premium, coverLetter: "" };
+    const result = checkReview({ ...DEMO_REVIEW, premium }, SAMPLE.cv, "");
+    expect(result.premium.coverLetter).toBeNull();
+    expect(result.checks).toHaveLength(13);
   });
   it("flags a pay figure that nobody supplied", () => {
     const premium = { ...DEMO_REVIEW.premium, payTips: ["Ask for $135,000 a year."] };
     const result = checkReview({ ...DEMO_REVIEW, premium }, SAMPLE.cv, SAMPLE.jobAd);
-    expect(result.premium.payTips[0]!.newNumbers).toEqual(["135000"]);
+    expect(result.premium.payTips[0]!.check.newNumbers).toEqual(["135000"]);
   });
 });

@@ -1,4 +1,4 @@
-import type { Review } from "../shared/review.ts";
+import type { Review } from "./review.ts";
 
 /** Everything in this file is made up. No real person, employer or job is described. */
 export const SAMPLE = {
@@ -55,7 +55,7 @@ export const DEMO_REVIEW: Review = {
     },
     {
       title: "You cut equipment downtime",
-      why: "Lower downtime would be a strong result to lead with.",
+      why: "If this is true, add it to your CV with proof. It would be a strong result to lead with.",
       evidence: "Reduced unplanned downtime by 30 per cent across the fleet.",
     },
   ],

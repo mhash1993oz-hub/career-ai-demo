@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import { type Review, ReviewSchema } from "../shared/review.ts";
-import { DEMO_REVIEW } from "./demo.ts";
+import { DEMO_REVIEW } from "../shared/demo.ts";
 import { UserError } from "./errors.ts";
 
 export interface ReviewInput {

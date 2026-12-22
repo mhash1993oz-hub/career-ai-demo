@@ -1,15 +1,16 @@
-import { type FormEvent, useState } from "react";
-import { type AppInfo, LIMITS } from "../shared/review.ts";
+import { type DragEvent, type FormEvent, useRef, useState } from "react";
+import { LIMITS } from "../shared/review.ts";
 
 interface Props {
-  info: AppInfo;
   busy: boolean;
+  error: string;
   onSubmit: (form: FormData) => void;
 }
 
-export function CvForm({ info, busy, onSubmit }: Props) {
-  const demo = info.mode === "demo";
+export function CvForm({ busy, error, onSubmit }: Props) {
   const [fileName, setFileName] = useState("");
+  const [dragging, setDragging] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -18,61 +19,82 @@ export function CvForm({ info, busy, onSubmit }: Props) {
     onSubmit(form);
   }
 
-  return (
-    <form className="card" onSubmit={handleSubmit}>
-      <label htmlFor="targetRole">The job you want</label>
-      <input
-        id="targetRole"
-        name="targetRole"
-        required
-        maxLength={LIMITS.targetRoleCharacters}
-        readOnly={demo}
-        defaultValue={demo ? info.sample.targetRole : ""}
-      />
+  function handleDrop(event: DragEvent) {
+    event.preventDefault();
+    setDragging(false);
+    if (!fileInput.current || event.dataTransfer.files.length === 0) return;
+    fileInput.current.files = event.dataTransfer.files;
+    setFileName(event.dataTransfer.files[0]!.name);
+  }
 
-      <div className="columns">
-        <div>
-          <label htmlFor="cvText">Your CV</label>
-          <textarea
-            id="cvText"
-            name="cvText"
-            rows={12}
-            maxLength={LIMITS.cvCharacters}
-            readOnly={demo}
-            required={!demo && !fileName}
-            defaultValue={demo ? info.sample.cv : ""}
-          />
-        </div>
-        <div>
-          <label htmlFor="jobAd">The job ad (optional)</label>
-          <textarea
-            id="jobAd"
-            name="jobAd"
-            rows={12}
-            maxLength={LIMITS.jobAdCharacters}
-            readOnly={demo}
-            defaultValue={demo ? info.sample.jobAd : ""}
-          />
-        </div>
+  function removeFile() {
+    if (fileInput.current) fileInput.current.value = "";
+    setFileName("");
+  }
+
+  return (
+    <form id="your-cv" className="band" onSubmit={handleSubmit}>
+      <h2>Your CV and the job</h2>
+      <div className="field">
+        <label htmlFor="targetRole">The job you want</label>
+        <input id="targetRole" name="targetRole" required maxLength={LIMITS.targetRoleCharacters} />
       </div>
 
-      {!demo && (
-        <>
-          <label htmlFor="cvFile">Or upload a PDF, DOCX or TXT file (under 2 MB)</label>
+      <div className="field">
+        <label htmlFor="cvFile">Your CV</label>
+        <div
+          className={dragging ? "drop over" : "drop"}
+          onDragOver={(event) => {
+            event.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={handleDrop}
+        >
           <input
+            ref={fileInput}
             id="cvFile"
             name="cvFile"
             type="file"
             accept=".pdf,.docx,.txt"
             onChange={(event) => setFileName(event.target.files?.[0]?.name ?? "")}
           />
-          <p className="hint">Your CV is sent to Google's Gemini model for this review.</p>
-        </>
-      )}
+          {fileName ? (
+            <button type="button" className="text" onClick={removeFile}>
+              Remove this file and paste text instead
+            </button>
+          ) : (
+            <p>Drop a PDF, DOCX or TXT file here, up to 2 MB</p>
+          )}
+        </div>
+        {!fileName && (
+          <>
+            <label htmlFor="cvText">Or paste the text</label>
+            <textarea id="cvText" name="cvText" rows={9} required maxLength={LIMITS.cvCharacters} />
+          </>
+        )}
+      </div>
 
-      <button type="submit" disabled={busy}>
-        {busy ? "Reading your CV..." : demo ? "Coach me on this sample CV" : "Coach me on my CV"}
-      </button>
+      <div className="field">
+        <label htmlFor="jobAd">The job ad (optional, but the coaching is better with it)</label>
+        <textarea id="jobAd" name="jobAd" rows={fileName ? 6 : 14} maxLength={LIMITS.jobAdCharacters} />
+      </div>
+
+      <div className="submit">
+        {error && !busy && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+        <button className="primary" disabled={busy}>
+          {busy ? "Writing your coaching" : "Coach me on my CV"}
+        </button>
+        <p role="status">
+          {busy
+            ? "The AI model is reading your CV. This can take up to 90 seconds."
+            : "Your CV is sent to Google's Gemini model for this review. This app does not save it."}
+        </p>
+      </div>
     </form>
   );
 }

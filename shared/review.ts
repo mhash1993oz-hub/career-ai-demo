@@ -52,35 +52,53 @@ export const ReviewSchema = z.object({
 
 export type Review = z.infer<typeof ReviewSchema>;
 
-/** Text plus any numbers in it that the CV and job ad do not contain. */
-export interface CheckedText {
-  text: string;
+/** A position in the CV text, so the page can highlight the exact words. */
+export interface Span {
+  start: number;
+  end: number;
+}
+
+/** The result of comparing one claim with the CV. */
+export interface Check {
+  id: string;
+  part: "coaching" | "premium";
+  label: string;
+  passed: boolean;
+  note: string;
+  span: Span | null;
   newNumbers: string[];
 }
 
-/** The review after the server has compared it with the CV. */
+export interface CheckedText {
+  text: string;
+  check: Check;
+}
+
+type Premium = Review["premium"];
+
+/** The review after every checkable claim has been compared with the CV. */
 export interface CheckedReview {
   summary: string;
-  strengths: (Review["strengths"][number] & { evidenceFound: boolean })[];
-  requirements: (Review["requirements"][number] & { evidenceFound: boolean })[];
+  strengths: (Review["strengths"][number] & { check: Check })[];
+  requirements: (Review["requirements"][number] & { check: Check | null })[];
   nextSteps: string[];
   premium: {
     cvSummary: CheckedText;
     linkedinAbout: CheckedText;
-    improvedBullets: (Review["premium"]["improvedBullets"][number] & {
-      originalFound: boolean;
-      newNumbers: string[];
-    })[];
-    coverLetter: CheckedText;
-    employerTypes: Review["premium"]["employerTypes"];
+    improvedBullets: (Premium["improvedBullets"][number] & { check: Check })[];
+    coverLetter: CheckedText | null;
+    employerTypes: Premium["employerTypes"];
     payTips: CheckedText[];
-    learningPlan: Review["premium"]["learningPlan"];
+    learningPlan: Premium["learningPlan"];
   };
-  checks: { total: number; passed: number };
+  checks: Check[];
 }
 
 export interface ReviewResponse {
   mode: "demo" | "live";
+  targetRole: string;
+  /** The CV text the checks were made against. It goes back only to the person who sent it. */
+  cv: string;
   review: CheckedReview;
 }
 

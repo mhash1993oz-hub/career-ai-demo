@@ -6,22 +6,23 @@ AI (Artificial Intelligence) models are good at rewriting a CV. They are also go
 
 It is made for the person applying. It does not score, rank or select candidates for employers.
 
-![Start page with the made up sample CV](docs/screenshots/start.png)
-
-![Free coaching with two verified strengths and one flagged claim](docs/screenshots/report.png)
+![Start page showing a claim found in a CV and a claim that is not](docs/screenshots/start.png)
 
 ## What it does
 
-1. Takes your CV (pasted text, PDF, DOCX or TXT), the job you want and an optional job ad.
-2. Asks Google's Gemini model for a free review and a premium blueprint.
-3. Rejects any answer that is not in the exact shape it asked for.
-4. Looks up every quote and number from the answer in the CV, and flags anything it cannot find.
+![Results page with the evidence check, the CV and the advice side by side](docs/screenshots/coaching.png)
 
-The **free review** covers what to lead with, what the job asks for and your next steps.
+1. Takes your CV (pasted text, PDF, DOCX or TXT), the job you want and an optional job ad.
+2. Asks Google's Gemini model for free coaching and a premium blueprint.
+3. Rejects any answer that is not in the exact shape it asked for.
+4. Looks up every quote and number from the answer in your CV, and flags anything it cannot find.
+5. Shows your CV beside the advice. Select a claim to see the exact words that back it up.
+
+The **free coaching** covers what to lead with, what the job asks for and your next steps.
 
 The **premium blueprint** covers a rewritten CV summary, a LinkedIn About section, clearer CV wording, a cover letter, types of employer to try, pay discussion tips and a learning plan. It is open in this version so visitors can see all of it, and the project contains no payment code.
 
-![Premium blueprint, open to view](docs/screenshots/premium.png)
+![Premium blueprint with one invented number flagged](docs/screenshots/premium.png)
 
 ## Try it in demo mode
 
@@ -35,6 +36,8 @@ npm start
 Open http://127.0.0.1:3000 and press the button.
 
 Demo mode uses a made up CV and a prewritten answer, so it makes no AI call and costs nothing. The evidence check runs for real. Two false claims are planted in the answer on purpose, and the check catches both.
+
+To put the demo on a website, run `npm run build:static` and upload the `dist-static` folder to any web host. It needs no server and no key.
 
 ## Use it with a real model
 
@@ -55,11 +58,12 @@ flowchart LR
 | Part | File | Job |
 | --- | --- | --- |
 | Answer shape | `shared/review.ts` | One definition used by the model request, the server and the page |
-| Evidence check | `server/check.ts` | Plain code with no AI, so the same input always gives the same result |
+| Evidence check | `shared/check.ts` | Plain code with no AI, so the same input always gives the same result |
 | AI call | `server/advisor.ts` | Instructions, time limit and error handling |
 | File reading | `server/readCv.ts` | Turns PDF, DOCX and TXT into text |
 | Web server | `server/app.ts` | Input limits, request limits and safe error messages |
-| Page | `src/` | Form and report, built with React |
+| Made up sample | `shared/demo.ts` | The CV, job ad and prewritten answer used in demo mode |
+| Page | `src/` | Start page, coaching and premium blueprint, built with React |
 
 ## Safety choices
 

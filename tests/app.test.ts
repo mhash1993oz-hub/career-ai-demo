@@ -3,7 +3,7 @@ import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type Advisor, createGeminiAdvisor, demoAdvisor, type GenerateContent } from "../server/advisor.ts";
 import { type AppOptions, createApp, handleErrors } from "../server/app.ts";
-import { DEMO_REVIEW, SAMPLE } from "../server/demo.ts";
+import { DEMO_REVIEW, SAMPLE } from "../shared/demo.ts";
 import type { ReviewResponse } from "../shared/review.ts";
 
 const FAKE_KEY = "fake-key-for-tests";
@@ -41,8 +41,9 @@ describe("demo mode", () => {
     const response = await post(url, form({ targetRole: "Chef", cvText: "My real CV" }));
     const body = (await response.json()) as ReviewResponse;
     expect(body.mode).toBe("demo");
-    expect(body.review.checks).toEqual({ total: 14, passed: 12 });
-    expect(body.review.premium.coverLetter.text).toContain("Alex Example");
+    expect(body.cv).toBe(SAMPLE.cv);
+    expect(body.review.checks.filter((c) => !c.passed)).toHaveLength(2);
+    expect(body.review.premium.coverLetter?.text).toContain("Alex Example");
   });
 });
 
@@ -52,7 +53,7 @@ describe("live mode", () => {
     const url = await start(live(generate));
     const response = await post(url, form({ targetRole: SAMPLE.targetRole, cvText: SAMPLE.cv, jobAd: SAMPLE.jobAd }));
     expect(response.status).toBe(200);
-    expect(((await response.json()) as ReviewResponse).review.checks.passed).toBe(12);
+    expect(((await response.json()) as ReviewResponse).review.checks).toHaveLength(14);
     const sent = JSON.parse(generate.mock.calls[0]![0].contents);
     expect(sent).toEqual({ targetRole: SAMPLE.targetRole, cv: SAMPLE.cv, jobAd: SAMPLE.jobAd });
   });

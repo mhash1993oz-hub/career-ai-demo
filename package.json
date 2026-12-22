@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "node --watch server/index.ts --dev",
     "build": "vite build",
+    "build:static": "vite build --mode static --base ./ --outDir dist-static",
     "start": "vite build && node server/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

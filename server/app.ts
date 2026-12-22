@@ -3,10 +3,10 @@ import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 import multer, { MulterError } from "multer";
 import { z } from "zod";
+import { checkReview } from "../shared/check.ts";
+import { SAMPLE } from "../shared/demo.ts";
 import { type AppInfo, LIMITS, type ReviewResponse } from "../shared/review.ts";
 import type { Advisor } from "./advisor.ts";
-import { checkReview } from "./check.ts";
-import { SAMPLE } from "./demo.ts";
 import { UserError } from "./errors.ts";
 import { readCv } from "./readCv.ts";
 
@@ -52,7 +52,7 @@ export function createApp(options: AppOptions): Express {
     // Demo mode always reviews the sample, so a prewritten answer is never shown against a real CV.
     if (advisor.mode === "demo") {
       const review = checkReview(await advisor.review(SAMPLE), SAMPLE.cv, SAMPLE.jobAd);
-      res.json({ mode: "demo", review } satisfies ReviewResponse);
+      res.json({ mode: "demo", targetRole: SAMPLE.targetRole, cv: SAMPLE.cv, review } satisfies ReviewResponse);
       return;
     }
 
@@ -65,7 +65,7 @@ export function createApp(options: AppOptions): Express {
     if (cv.length > LIMITS.cvCharacters) throw new UserError(413, "The CV is too long. Please shorten it.");
 
     const review = checkReview(await advisor.review({ cv, targetRole, jobAd }), cv, jobAd);
-    res.json({ mode: "live", review } satisfies ReviewResponse);
+    res.json({ mode: "live", targetRole, cv, review } satisfies ReviewResponse);
   });
 
   app.use("/api", (_req, res) => {
