@@ -1,19 +1,25 @@
-# Career AI: a CV review that shows its evidence
+# Career AI: improve your CV before you apply
 
-AI (Artificial Intelligence) models are good at rewriting a CV (Curriculum Vitae). They are also good at quietly inventing a promotion, a percentage or a skill. This app reviews a CV against a target role, then checks the AI's answer against the CV before anyone sees it.
+A coaching tool for job seekers. You add your CV (Curriculum Vitae) and the job you want, and it shows you what to lead with, what to fix and how to word it.
 
-![Free review with two verified strengths and one flagged claim](docs/screenshots/report.png)
+AI (Artificial Intelligence) models are good at rewriting a CV. They are also good at quietly inventing a promotion, a percentage or a skill. This app checks the AI's quotes and numbers against your own CV first, to help you avoid claims you cannot back up.
+
+It is made for the person applying. It does not score, rank or select candidates for employers.
+
+![Start page with the made up sample CV](docs/screenshots/start.png)
+
+![Free coaching with two verified strengths and one flagged claim](docs/screenshots/report.png)
 
 ## What it does
 
-1. Takes a CV (pasted text, PDF, DOCX or TXT), a target role and an optional job ad.
+1. Takes your CV (pasted text, PDF, DOCX or TXT), the job you want and an optional job ad.
 2. Asks Google's Gemini model for a free review and a premium blueprint.
 3. Rejects any answer that is not in the exact shape it asked for.
 4. Looks up every quote and number from the answer in the CV, and flags anything it cannot find.
 
-The **free review** covers strengths, gaps against the role and next steps.
+The **free review** covers what to lead with, what the job asks for and your next steps.
 
-The **premium blueprint** covers a rewritten CV summary, a LinkedIn About section, clearer CV wording, a cover letter, types of employer to target, pay discussion tips and a learning plan. It is open in this version so visitors can see all of it, and the project contains no payment code.
+The **premium blueprint** covers a rewritten CV summary, a LinkedIn About section, clearer CV wording, a cover letter, types of employer to try, pay discussion tips and a learning plan. It is open in this version so visitors can see all of it, and the project contains no payment code.
 
 ![Premium blueprint, open to view](docs/screenshots/premium.png)
 

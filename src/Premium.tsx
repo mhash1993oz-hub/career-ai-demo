@@ -1,7 +1,7 @@
 import type { CheckedReview, CheckedText } from "../shared/review.ts";
 import { Check } from "./Check.tsx";
 
-const newNumberWarning = (numbers: string[]) => `Contains a number that is not in the CV or job ad: ${numbers.join(", ")}`;
+const newNumberWarning = (numbers: string[]) => `Contains a number that is not in your CV or the job ad: ${numbers.join(", ")}`;
 
 function DraftText({ title, draft }: { title: string; draft: CheckedText }) {
   if (!draft.text) return null;
@@ -27,10 +27,10 @@ export function Premium({ premium }: { premium: CheckedReview["premium"] }) {
         is taken.
       </p>
 
-      <DraftText title="CV summary, rewritten" draft={premium.cvSummary} />
-      <DraftText title="LinkedIn About section" draft={premium.linkedinAbout} />
+      <DraftText title="Your CV summary, rewritten" draft={premium.cvSummary} />
+      <DraftText title="Your LinkedIn About section" draft={premium.linkedinAbout} />
 
-      <h3>Clearer wording</h3>
+      <h3>Clearer wording for your CV</h3>
       {premium.improvedBullets.map((item) => (
         <article key={item.original} className="card">
           <p className="before">Before: {item.original}</p>
@@ -40,14 +40,14 @@ export function Premium({ premium }: { premium: CheckedReview["premium"] }) {
           <Check
             ok={item.originalFound && item.newNumbers.length === 0}
             good="Original line found and no new numbers added"
-            bad={item.originalFound ? newNumberWarning(item.newNumbers) : "The original line was not found in the CV"}
+            bad={item.originalFound ? newNumberWarning(item.newNumbers) : "The original line was not found in your CV"}
           />
         </article>
       ))}
 
-      <DraftText title="Draft cover letter" draft={premium.coverLetter} />
+      <DraftText title="Your draft cover letter" draft={premium.coverLetter} />
 
-      <h3>Types of employer to target</h3>
+      <h3>Types of employer to try</h3>
       <ul>
         {premium.employerTypes.map((item) => (
           <li key={item.type}>
@@ -56,7 +56,7 @@ export function Premium({ premium }: { premium: CheckedReview["premium"] }) {
         ))}
       </ul>
 
-      <h3>Preparing for the pay discussion</h3>
+      <h3>Preparing for your pay discussion</h3>
       <ul>
         {premium.payTips.map((tip) => (
           <li key={tip.text}>
@@ -66,7 +66,7 @@ export function Premium({ premium }: { premium: CheckedReview["premium"] }) {
         ))}
       </ul>
 
-      <h3>Learning plan</h3>
+      <h3>Your learning plan</h3>
       <ul>
         {premium.learningPlan.map((item) => (
           <li key={item.skill}>

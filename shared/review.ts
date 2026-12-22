@@ -9,12 +9,12 @@ export const LIMITS = {
 
 /** The exact shape the AI model must return. Anything else is rejected. */
 export const ReviewSchema = z.object({
-  summary: z.string().describe("Two or three plain sentences on how well the CV fits the target role."),
+  summary: z.string().describe("Two or three plain sentences to the person: what already works in their CV and what to fix first."),
   strengths: z
     .array(
       z.object({
         title: z.string(),
-        why: z.string().describe("Why this matters for the target role."),
+        why: z.string().describe("Said to the person: why this helps them and how to use it in their CV."),
         evidence: z.string().describe("Words copied exactly from the CV that prove this strength."),
       }),
     )

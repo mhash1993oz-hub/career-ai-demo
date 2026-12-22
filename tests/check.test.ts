@@ -34,7 +34,7 @@ describe("checkReview", () => {
 
   it("catches exactly the two false claims planted in the demo", () => {
     expect(checked.checks).toEqual({ total: 14, passed: 12 });
-    expect(checked.strengths.filter((s) => !s.evidenceFound).map((s) => s.title)).toEqual(["Cut equipment downtime"]);
+    expect(checked.strengths.filter((s) => !s.evidenceFound).map((s) => s.title)).toEqual(["You cut equipment downtime"]);
     expect(checked.premium.improvedBullets.flatMap((b) => b.newNumbers)).toEqual(["25"]);
   });
   it("does not count missing requirements as failed claims", () => {

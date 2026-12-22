@@ -45,17 +45,18 @@ export function App() {
     <div className="page">
       <header>
         <p className="brand">Career AI</p>
-        <h1>A CV review that shows its evidence</h1>
+        <h1>Improve your CV before you apply</h1>
         <p className="lead">
-          An AI model reviews the CV against a target role. The server then checks each quote and number against the
-          CV, and flags anything it cannot find.
+          Add your CV and the job you want. You get coaching on what to lead with, what to fix and how to word it. Quotes
+          and numbers are checked against your own CV, to help you avoid claims you cannot back up.
         </p>
       </header>
 
       {info?.mode === "demo" && (
         <p className="notice">
-          <strong>Demo mode.</strong> The CV, job ad and answer below are made up and prewritten. No AI model is called.
-          The evidence check is real, and it will catch two false claims placed in the answer on purpose.
+          <strong>Demo mode.</strong> You are seeing it as Alex, a made up job seeker. The CV, job ad and advice are
+          prewritten and no AI model is called. The evidence check is real, and it will catch two false claims placed in
+          the advice on purpose.
         </p>
       )}
 

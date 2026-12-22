@@ -2,7 +2,7 @@ import type { ReviewResponse } from "../shared/review.ts";
 import { Check } from "./Check.tsx";
 import { Premium } from "./Premium.tsx";
 
-const STATUS_LABEL = { shown: "Shown", partly: "Partly shown", missing: "Missing" } as const;
+const STATUS_LABEL = { shown: "Shown", partly: "Partly shown", missing: "Not yet" } as const;
 
 export function Report({ result }: { result: ReviewResponse }) {
   const { review, mode } = result;
@@ -10,32 +10,32 @@ export function Report({ result }: { result: ReviewResponse }) {
 
   return (
     <section className="report">
-      <h2>Review{mode === "demo" && " (prewritten sample)"}</h2>
+      <h2>Your CV coaching{mode === "demo" && " (prewritten sample)"}</h2>
       <p>{review.summary}</p>
       <p className={checks.passed === checks.total ? "score ok" : "score bad"}>
         {checks.passed} of {checks.total} evidence checks passed.
-        {checks.passed < checks.total && " Look at the flagged claims before using them."}
+        {checks.passed < checks.total && " Leave out the flagged claims unless you can prove them."}
       </p>
 
-      <h3>Strengths</h3>
+      <h3>What to lead with</h3>
       {review.strengths.map((item) => (
         <article key={item.title} className="card">
           <h4>{item.title}</h4>
           <p>{item.why}</p>
           <blockquote>{item.evidence}</blockquote>
-          <Check ok={item.evidenceFound} good="Found in the CV" bad="Not found in the CV. Do not use this claim." />
+          <Check ok={item.evidenceFound} good="Found in your CV" bad="Not found in your CV. Leave it out unless you can prove it." />
         </article>
       ))}
 
-      <h3>Requirements for the role</h3>
+      <h3>What the job asks for</h3>
       <div className="table">
         <table>
           <thead>
             <tr>
-              <th>Requirement</th>
-              <th>Status</th>
-              <th>Evidence</th>
-              <th>Suggestion</th>
+              <th>Skill or experience</th>
+              <th>In your CV</th>
+              <th>Your evidence</th>
+              <th>What to do</th>
             </tr>
           </thead>
           <tbody>
@@ -47,11 +47,11 @@ export function Report({ result }: { result: ReviewResponse }) {
                 </td>
                 <td>
                   {item.status === "missing" ? (
-                    "None in the CV"
+                    "Nothing yet"
                   ) : (
                     <>
                       {item.evidence}
-                      <Check ok={item.evidenceFound} good="Found in the CV" bad="Not found in the CV" />
+                      <Check ok={item.evidenceFound} good="Found in your CV" bad="Not found in your CV" />
                     </>
                   )}
                 </td>
@@ -62,7 +62,7 @@ export function Report({ result }: { result: ReviewResponse }) {
         </table>
       </div>
 
-      <h3>Next steps</h3>
+      <h3>Your next steps</h3>
       <ol>
         {review.nextSteps.map((step) => (
           <li key={step}>{step}</li>

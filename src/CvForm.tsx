@@ -20,7 +20,7 @@ export function CvForm({ info, busy, onSubmit }: Props) {
 
   return (
     <form className="card" onSubmit={handleSubmit}>
-      <label htmlFor="targetRole">Target role</label>
+      <label htmlFor="targetRole">The job you want</label>
       <input
         id="targetRole"
         name="targetRole"
@@ -32,7 +32,7 @@ export function CvForm({ info, busy, onSubmit }: Props) {
 
       <div className="columns">
         <div>
-          <label htmlFor="cvText">CV text</label>
+          <label htmlFor="cvText">Your CV</label>
           <textarea
             id="cvText"
             name="cvText"
@@ -44,7 +44,7 @@ export function CvForm({ info, busy, onSubmit }: Props) {
           />
         </div>
         <div>
-          <label htmlFor="jobAd">Job ad (optional)</label>
+          <label htmlFor="jobAd">The job ad (optional)</label>
           <textarea
             id="jobAd"
             name="jobAd"
@@ -71,7 +71,7 @@ export function CvForm({ info, busy, onSubmit }: Props) {
       )}
 
       <button type="submit" disabled={busy}>
-        {busy ? "Reviewing the CV..." : demo ? "Review the sample CV" : "Review my CV"}
+        {busy ? "Reading your CV..." : demo ? "Coach me on this sample CV" : "Coach me on my CV"}
       </button>
     </form>
   );

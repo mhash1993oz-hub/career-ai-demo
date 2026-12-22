@@ -2,7 +2,7 @@
   "name": "career-ai-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "Reviews a CV with an AI model and checks every claim against the CV before showing it.",
+  "description": "Coaches job seekers on their own CV and checks every quote and number against it.",
   "type": "module",
   "engines": {
     "node": ">=22.18"

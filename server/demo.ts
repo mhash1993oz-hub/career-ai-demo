@@ -41,21 +41,21 @@ Good communication with workshop teams`,
  */
 export const DEMO_REVIEW: Review = {
   summary:
-    "Alex has solid maintenance knowledge and already builds Excel reports, which suits this role. The main gap is SQL, and the Power BI experience needs a real example.",
+    "You already have two things this job asks for: real maintenance knowledge and Excel reporting. Your main gap is SQL, and your Power BI skill needs a real example behind it.",
   strengths: [
     {
-      title: "Understands the maintenance data",
-      why: "Alex has worked with the records this role reports on, so they will know when a number looks wrong.",
+      title: "You understand the maintenance data",
+      why: "You have worked with the records this job reports on, so you will know when a number looks wrong. Say so early in your CV.",
       evidence: "Planned weekly work for a fleet of 42 haul trucks.",
     },
     {
-      title: "Already compares plan with actual",
-      why: "This is a core reliability measure and shows reporting skill beyond data entry.",
+      title: "You already compare plan with actual",
+      why: "This is close to the daily work of the job. Move it to the top of your current role.",
       evidence: "Built an Excel report that tracks planned against actual service hours.",
     },
     {
-      title: "Cut equipment downtime",
-      why: "Lower downtime is the result this team cares about most.",
+      title: "You cut equipment downtime",
+      why: "Lower downtime would be a strong result to lead with.",
       evidence: "Reduced unplanned downtime by 30 per cent across the fleet.",
     },
   ],
@@ -64,29 +64,29 @@ export const DEMO_REVIEW: Review = {
       requirement: "Strong Excel skills",
       status: "shown",
       evidence: "Built an Excel report that tracks planned against actual service hours.",
-      suggestion: "Name the functions used, such as pivot tables or Power Query.",
+      suggestion: "Name the functions you used, such as pivot tables or Power Query.",
     },
     {
       requirement: "Power BI experience",
       status: "partly",
       evidence: "basic Power BI",
-      suggestion: "Rebuild the Excel report in Power BI and add it to the CV as a project.",
+      suggestion: "Rebuild your Excel report in Power BI and add it to your CV as a project.",
     },
     {
       requirement: "SQL",
       status: "missing",
       evidence: "",
-      suggestion: "Complete a short SQL course and practise on public maintenance data before claiming this skill.",
+      suggestion: "Complete a short SQL course and practise on public maintenance data before you add this skill.",
     },
     {
       requirement: "Heavy equipment maintenance knowledge",
       status: "shown",
       evidence: "Maintenance planner with seven years in heavy equipment workshops.",
-      suggestion: "Mention the types of equipment and maintenance system used.",
+      suggestion: "Mention the types of equipment and the maintenance system you used.",
     },
   ],
   nextSteps: [
-    "Rebuild the planned against actual report in Power BI using made up data.",
+    "Rebuild your planned against actual report in Power BI using made up data.",
     "Learn basic SQL: SELECT, JOIN and GROUP BY.",
     "Add one measured result to the Sample Mining Services role, if you have a figure you can prove.",
   ],
@@ -115,14 +115,14 @@ I would welcome the chance to talk about how I could help your team.
 
 Alex Example`,
     employerTypes: [
-      { type: "Mining contractors with their own fleets", why: "They hold the same planned and actual service data Alex already reports on." },
-      { type: "Equipment hire companies", why: "Alex has booked jobs and kept service records in this setting." },
+      { type: "Mining contractors with their own fleets", why: "They hold the same planned and actual service data you already report on." },
+      { type: "Equipment hire companies", why: "You have booked jobs and kept service records in this setting." },
       { type: "Maintenance software providers", why: "They need people who can explain workshop data to customers." },
     ],
     payTips: [
       "Check current pay for this role in at least two published salary guides before the interview.",
       "Ask whether the offer includes superannuation, so you compare offers on the same basis.",
-      "Lead with the planned against actual report, because it is the closest match to the job.",
+      "Lead with your planned against actual report, because it is the closest match to the job.",
     ],
     learningPlan: [
       { skill: "SQL", how: "Practise SELECT, JOIN and GROUP BY on a small maintenance table you make yourself." },
