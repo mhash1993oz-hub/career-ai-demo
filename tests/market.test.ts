@@ -10,6 +10,9 @@ describe("market figures", () => {
       }
     }
   });
+  it("compares roles using averages from one publisher", () => {
+    expect(new Set(Object.values(SKILLS).map(({ pay }) => SOURCES[pay[0].source].publisher)).size).toBe(1);
+  });
   it("links every source to a secure page", () => {
     for (const { url } of Object.values(SOURCES)) expect(new URL(url).protocol).toBe("https:");
   });

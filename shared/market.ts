@@ -34,35 +34,41 @@ export const SOURCES = {
     "Positions on WA mine sites in 2023/24 and 2024/25. One full time position is 2,000 hours a year. Office staff away from the site are not counted.",
     "https://www.wa.gov.au/system/files/2026-05/statistics_digest-2024-2025.pdf",
   ),
-  statement2023: source(
-    "WA Government",
-    "Media statement, 10 November 2023",
-    "Positions in 2022/23, published as more than 126,480.",
-    "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/WA's-resources-sector-delivers-remarkable-results-20231110",
+  digest2023: source(
+    "WA Department of Energy, Mines, Industry Regulation and Safety",
+    "Statistics Digest 2022/23",
+    "Positions on WA mine sites in 2022/23. The chart starts here because this was the first full year under the current reporting rules.",
+    "https://www.wa.gov.au/media/137381/download?inline=",
   ),
-  digest2022: source(
-    "WA Department of Mines, Industry Regulation and Safety",
-    "Statistics Digest 2021/22",
-    "Positions on WA mine sites in 2021/22.",
-    "https://www.dmp.wa.gov.au/About-Us-Careers/Stats_Digest_2021-22.pdf",
+  indeedPlanner: source(
+    "Indeed",
+    "Maintenance planner salary in Perth, 22 November 2026",
+    "Average, low and high yearly pay from 14 advertised salaries over the past three years. This is a small sample.",
+    "https://au.indeed.com/career/maintenance-planner/salaries/Perth-WA",
   ),
-  jooblePlanner: source(
-    "Jooble",
-    "Maintenance planner salary in Perth, 16 December 2026",
-    "Average, lowest and highest yearly pay. Jooble says it used 193 salaries and calls its figures approximate.",
-    "https://au.jooble.org/salary/maintenance-planner/Perth",
+  indeedAnalyst: source(
+    "Indeed",
+    "Data analyst salary in Perth, 28 October 2026",
+    "Average, low and high yearly pay from 32 advertised salaries over the past three years.",
+    "https://au.indeed.com/salaries/data-analyst-Salaries,-Perth-WA",
   ),
-  joobleAnalyst: source(
-    "Jooble",
-    "Data analyst salary in Perth, 18 November 2026",
-    "Average, lowest and highest yearly pay from 355 salaries.",
-    "https://au.jooble.org/salary/data-analyst/Perth",
+  indeedEngineer: source(
+    "Indeed",
+    "Data engineer salary in Perth, 31 August 2026",
+    "Average, low and high yearly pay from 17 advertised salaries over the past three years. This is a small sample.",
+    "https://au.indeed.com/career/data-engineer/salaries/Perth-WA",
   ),
-  joobleEngineer: source(
-    "Jooble",
-    "Data engineer salary in Perth, 7 October 2026",
-    "Average, lowest and highest yearly pay from 368 salaries.",
-    "https://au.jooble.org/salary/data-engineer/Perth",
+  seekAnalyst: source(
+    "SEEK",
+    "Data analyst salary in Perth, 1 December 2026",
+    "The range SEEK gives for average pay, from full time adverts that show a salary. Some include superannuation. SEEK has no such page for maintenance planners.",
+    "https://au.seek.com/career-advice/role/data-analyst/salary/in-perth",
+  ),
+  seekEngineer: source(
+    "SEEK",
+    "Data engineer salary in Perth, 1 December 2026",
+    "The range SEEK gives for average pay, from full time adverts that show a salary. Some include superannuation.",
+    "https://au.seek.com/career-advice/role/data-engineer/salary/in-perth",
   ),
   payscale: source(
     "PayScale",
@@ -128,7 +134,7 @@ export type SkillId = (typeof SKILL_IDS)[number];
 export interface PayRange {
   source: SourceId;
   low: number;
-  /** The average for Jooble, the middle figure for the others. Missing when the source gives none. */
+  /** The average for Indeed, the middle figure for the others. Missing when the source gives none. */
   middle?: number;
   high: number;
 }
@@ -137,8 +143,8 @@ interface Skill {
   name: string;
   role: string;
   uses: { text: string; source: SourceId }[];
-  /** The first range is from the same job site for every role, so those averages can be compared. */
-  pay: [PayRange & { middle: number }, ...PayRange[]];
+  /** The first range is from Indeed for every role, so those averages can be compared. */
+  pay: [PayRange & { middle: number; adverts: number }, ...PayRange[]];
 }
 
 export const SKILLS: Record<SkillId, Skill> = {
@@ -152,7 +158,7 @@ export const SKILLS: Record<SkillId, Skill> = {
       },
     ],
     pay: [
-      { source: "jooblePlanner", low: 114_100, middle: 135_650, high: 151_146 },
+      { source: "indeedPlanner", low: 83_677, middle: 115_250, high: 158_737, adverts: 14 },
       { source: "payscale", low: 92_000, middle: 102_000, high: 138_000 },
     ],
   },
@@ -170,7 +176,8 @@ export const SKILLS: Record<SkillId, Skill> = {
       },
     ],
     pay: [
-      { source: "joobleAnalyst", low: 93_248, middle: 128_461, high: 178_828 },
+      { source: "indeedAnalyst", low: 76_052, middle: 97_991, high: 126_259, adverts: 32 },
+      { source: "seekAnalyst", low: 80_000, high: 100_000 },
       { source: "halfAnalyst", low: 125_350, middle: 141_700, high: 158_050 },
       { source: "aco", low: 90_000, high: 130_000 },
     ],
@@ -185,7 +192,8 @@ export const SKILLS: Record<SkillId, Skill> = {
       },
     ],
     pay: [
-      { source: "joobleEngineer", low: 98_509, middle: 151_446, high: 209_956 },
+      { source: "indeedEngineer", low: 109_357, middle: 130_824, high: 156_506, adverts: 17 },
+      { source: "seekEngineer", low: 130_000, high: 150_000 },
       { source: "halfEngineer", low: 136_250, middle: 158_050, high: 174_400 },
       { source: "aco", low: 120_000, high: 190_000 },
     ],
@@ -204,8 +212,7 @@ export const WEEKLY_PAY = [
 
 /** Full time positions on WA mine sites. Each figure is the latest one we found for that year. */
 export const MINE_JOBS: { year: string; jobs: number; source: SourceId }[] = [
-  { year: "2021/22", jobs: 117_436, source: "digest2022" },
-  { year: "2022/23", jobs: 126_480, source: "statement2023" },
+  { year: "2022/23", jobs: 126_481, source: "digest2023" },
   { year: "2023/24", jobs: 135_978, source: "digest" },
   { year: "2024/25", jobs: 134_009, source: "digest" },
   { year: "2025/26", jobs: 141_531, source: "mines" },

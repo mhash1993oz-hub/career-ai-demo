@@ -30,13 +30,13 @@ The **premium blueprint** covers a rewritten CV summary, a LinkedIn About sectio
 
 ![WA mining report with three skills, average pay and how mining uses each one](docs/screenshots/mining.png)
 
-The report finds up to three skills in your CV that WA mining needs. For each one it shows the proof in your CV, average pay in Perth, how mining uses it and your next move. Charts compare published pay ranges, weekly mining pay since 2021, positions on WA mine sites and which minerals are adding jobs.
+The report finds up to three skills in your CV that WA mining needs. For each one it shows the proof in your CV, average advertised pay in Perth, how mining uses it and your next move. Charts compare published pay ranges, weekly mining pay since 2021, positions on WA mine sites and which minerals are adding jobs.
 
 The AI picks the skills and suggests the next move. It never writes a market figure. Those are kept in one file, `shared/market.ts`, and each one names the page it came from. They were read on 22 December 2026 and do not update by themselves.
 
 ![Pay ranges and job trends, each with its source](docs/screenshots/trends.png)
 
-Sources include the Australian Bureau of Statistics, the WA Department of Mines, Petroleum and Exploration, three salary sites and a Perth recruiter's guide. Where salary sources disagree, the report shows each range instead of picking one.
+Sources include the Australian Bureau of Statistics, the WA Department of Mines, Petroleum and Exploration, Indeed, SEEK, Robert Half, PayScale and a Perth recruiter's guide. Where salary sources disagree, the report shows each range instead of picking one.
 
 ## Try it in demo mode
 

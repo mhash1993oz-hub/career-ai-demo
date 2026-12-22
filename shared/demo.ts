@@ -96,7 +96,7 @@ export const DEMO_REVIEW: Review = {
         skill: "planning",
         evidence: "Planned weekly work for a fleet of 42 haul trucks.",
         readiness: "ready",
-        nextMove: "Name the maintenance system you used. If you have planned a shutdown, add it. Perth planner adverts often mention SAP (a common maintenance system) and shutdown work.",
+        nextMove: "Name the maintenance system you used. If you have planned a shutdown, add it. Check whether the job asks for SAP (a common maintenance system), and say so if you know it.",
       },
       {
         skill: "reporting",

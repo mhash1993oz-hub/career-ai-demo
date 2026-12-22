@@ -91,7 +91,7 @@
 .hit:nth-last-child(-n + 2) .tip { left: auto; right: 50%; transform: none; }
 
 /* Positions by year */
-.columns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 22px 0 0; padding: 0; list-style: none; color: var(--grey); font-size: 0.9rem; text-align: center; }
+.columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 22px 0 0; padding: 0; list-style: none; color: var(--grey); font-size: 0.9rem; text-align: center; }
 .stack { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 286px; margin-bottom: 8px; border-bottom: 1px solid var(--field); }
 .stack b { font-weight: 400; margin-bottom: 6px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .column { flex: none; width: 24px; border-radius: 4px 4px 0 0; background: var(--mark-strong); }

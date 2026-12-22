@@ -74,7 +74,7 @@ function EarningsPreview({ children }: { children: ReactNode }) {
         {children}
       </div>
       <div>
-        <h3>Average yearly pay in Perth, all industries</h3>
+        <h3>Average advertised pay in Perth, all industries</h3>
         <ul>
           {ALL_SKILLS.map((id) => (
             <li key={id}>

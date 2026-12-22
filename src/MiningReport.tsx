@@ -87,8 +87,9 @@ export function MiningReport({ skills }: { skills: CheckedReview["premium"]["ear
         <div>
           <h2>How your skills pay off in WA mining</h2>
           <p>
-            Keep your mining knowledge and add data skills to it. Average Perth pay for planners and analysts is close. The
-            clear step up is for people who can join data from separate systems.
+            Keep your mining knowledge and add data skills to it. Perth adverts offer planners more than data analysts on
+            average, so reporting works best on top of what you already do. The bigger step up is joining data from separate
+            systems.
           </p>
         </div>
         <dl>
@@ -100,7 +101,9 @@ export function MiningReport({ skills }: { skills: CheckedReview["premium"]["ear
           <div>
             <dt>Full time positions on WA mine sites</dt>
             <dd>{count(jobsNow.jobs)}</dd>
-            <dd>A record, up {count(jobsNow.jobs - jobsBefore.jobs)} on the year before</dd>
+            <dd>
+              A record, up from {count(jobsBefore.jobs)} in {jobsBefore.year}
+            </dd>
           </div>
         </dl>
       </header>
@@ -112,12 +115,13 @@ export function MiningReport({ skills }: { skills: CheckedReview["premium"]["ear
         )}
         <div className="skills">
           {ranked.map(({ skill, evidence, readiness, nextMove, check }) => {
-            const { name, role, uses } = SKILLS[skill];
+            const { name, role, uses, pay } = SKILLS[skill];
             return (
               <article key={check.id} id={check.id} className="skill">
                 <h3>{name}</h3>
                 <p className="pay">
-                  <strong>{thousands(averagePay(skill))}</strong> average for a {role.toLowerCase()} in Perth
+                  <strong>{thousands(averagePay(skill))}</strong> average advertised for a {role.toLowerCase()} in Perth, from{" "}
+                  {pay[0].adverts} salaries <SourceLink id={pay[0].source} />
                 </p>
                 <div>
                   <p className={`status ${READINESS[readiness].status}`}>{READINESS[readiness].label}</p>
@@ -148,7 +152,7 @@ export function MiningReport({ skills }: { skills: CheckedReview["premium"]["ear
         <h2>Joining data pays the most on average</h2>
         <p className="small">
           Yearly pay before tax, across all industries in Perth. The bar is the published range and the dot is the average or
-          middle figure. Sources differ, so use the overlap as your guide.
+          middle figure. Sources count pay in different ways and some samples are small, so treat these as a guide.
         </p>
         <PayRanges skills={ALL_SKILLS} />
       </section>
@@ -167,7 +171,7 @@ export function MiningReport({ skills }: { skills: CheckedReview["premium"]["ear
           <p className="small">Full time positions on site. Part time hours are added together to make full positions.</p>
           <JobsTrend />
           <p className="small">
-            Source: <SourceLink id="mines" /> and earlier WA Government releases listed below
+            Source: <SourceLink id="mines" /> and the earlier yearly digests listed below
           </p>
         </section>
       </div>

@@ -14,7 +14,7 @@ function Tip({ children }: { children: ReactNode }) {
   return <span className="tip">{children}</span>;
 }
 
-const PAY_AXIS = { low: 80_000, high: 220_000, ticks: [100_000, 140_000, 180_000, 220_000] };
+const PAY_AXIS = { low: 60_000, high: 200_000, ticks: [80_000, 120_000, 160_000, 200_000] };
 
 /** One line for each published pay range, on one shared scale. */
 export function PayRanges({ skills }: { skills: SkillId[] }) {
