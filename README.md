@@ -6,6 +6,8 @@ AI (Artificial Intelligence) models are good at rewriting a CV. They are also go
 
 It is made for the person applying. It does not score, rank or select candidates for employers.
 
+**[Open the demonstration](https://koalabots.com.au/career-ai/)**
+
 This is a demonstration project. It is here to show the work, and it is not offered as a public service.
 
 ![Start page showing a claim found in a CV and a claim that is not](docs/screenshots/start.png)
