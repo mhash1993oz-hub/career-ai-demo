@@ -1,0 +1,90 @@
+import { z } from "zod";
+
+export const LIMITS = {
+  cvCharacters: 20_000,
+  jobAdCharacters: 10_000,
+  targetRoleCharacters: 120,
+  fileBytes: 2 * 1024 * 1024,
+} as const;
+
+/** The exact shape the AI model must return. Anything else is rejected. */
+export const ReviewSchema = z.object({
+  summary: z.string().describe("Two or three plain sentences on how well the CV fits the target role."),
+  strengths: z
+    .array(
+      z.object({
+        title: z.string(),
+        why: z.string().describe("Why this matters for the target role."),
+        evidence: z.string().describe("Words copied exactly from the CV that prove this strength."),
+      }),
+    )
+    .max(5),
+  requirements: z
+    .array(
+      z.object({
+        requirement: z.string(),
+        status: z.enum(["shown", "partly", "missing"]),
+        evidence: z.string().describe("Words copied exactly from the CV, or an empty string if missing."),
+        suggestion: z.string(),
+      }),
+    )
+    .max(8),
+  nextSteps: z.array(z.string()).max(5),
+  premium: z.object({
+    cvSummary: z.string().describe("A confident, grounded CV profile of three or four sentences."),
+    linkedinAbout: z.string().describe("A LinkedIn About section in the first person."),
+    improvedBullets: z
+      .array(
+        z.object({
+          original: z.string().describe("One line copied exactly from the CV."),
+          improved: z.string().describe("The same facts, written more clearly. No new facts or numbers."),
+        }),
+      )
+      .max(5),
+    coverLetter: z.string().describe("A short cover letter, or an empty string if no job ad was given."),
+    employerTypes: z
+      .array(z.object({ type: z.string().describe("A type of employer, never a named company."), why: z.string() }))
+      .max(4),
+    payTips: z.array(z.string()).max(5).describe("How to prepare for a pay discussion. No pay figures."),
+    learningPlan: z.array(z.object({ skill: z.string(), how: z.string() })).max(5),
+  }),
+});
+
+export type Review = z.infer<typeof ReviewSchema>;
+
+/** Text plus any numbers in it that the CV and job ad do not contain. */
+export interface CheckedText {
+  text: string;
+  newNumbers: string[];
+}
+
+/** The review after the server has compared it with the CV. */
+export interface CheckedReview {
+  summary: string;
+  strengths: (Review["strengths"][number] & { evidenceFound: boolean })[];
+  requirements: (Review["requirements"][number] & { evidenceFound: boolean })[];
+  nextSteps: string[];
+  premium: {
+    cvSummary: CheckedText;
+    linkedinAbout: CheckedText;
+    improvedBullets: (Review["premium"]["improvedBullets"][number] & {
+      originalFound: boolean;
+      newNumbers: string[];
+    })[];
+    coverLetter: CheckedText;
+    employerTypes: Review["premium"]["employerTypes"];
+    payTips: CheckedText[];
+    learningPlan: Review["premium"]["learningPlan"];
+  };
+  checks: { total: number; passed: number };
+}
+
+export interface ReviewResponse {
+  mode: "demo" | "live";
+  review: CheckedReview;
+}
+
+export interface AppInfo {
+  mode: "demo" | "live";
+  sample: { cv: string; targetRole: string; jobAd: string };
+}
