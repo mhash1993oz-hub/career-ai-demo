@@ -84,22 +84,25 @@ export function MiningReport({ skills }: { skills: CheckedReview["premium"]["ear
   return (
     <div role="tabpanel" id="mining" aria-labelledby="tab-mining" className="report">
       <header className="report-top">
-        <div>
-          <h2>How your skills pay off in WA mining</h2>
-          <p>
-            Keep your mining knowledge and add data skills to it. Perth adverts offer planners more than data analysts on
-            average, so reporting works best on top of what you already do. The bigger step up is joining data from separate
-            systems.
-          </p>
-        </div>
+        <h2>How your skills pay off in WA mining</h2>
+        <p>
+          Keep your mining knowledge and add data skills to it. Reporting works best on top of what you already do, because
+          Perth adverts offer planners more than data analysts on average. The bigger step up is joining data from separate
+          systems.
+        </p>
         <dl>
           <div>
-            <dt>Average full time week in mining</dt>
-            <dd>{dollars(now.mining)}</dd>
-            <dd>Australia wide, {abovePercent} per cent above all jobs</dd>
+            <dt>Top average pay of the three skills</dt>
+            <dd>{thousands(averagePay(ALL_SKILLS[0]!))}</dd>
+            <dd>{SKILLS[ALL_SKILLS[0]!].name}, as a {SKILLS[ALL_SKILLS[0]!].role.toLowerCase()}</dd>
           </div>
           <div>
-            <dt>Full time positions on WA mine sites</dt>
+            <dt>Mining pay above all jobs</dt>
+            <dd>{abovePercent}%</dd>
+            <dd>{dollars(now.mining)} for an average full time week, Australia wide</dd>
+          </div>
+          <div>
+            <dt>Positions on WA mine sites</dt>
             <dd>{count(jobsNow.jobs)}</dd>
             <dd>
               A record, up from {count(jobsBefore.jobs)} in {jobsBefore.year}
@@ -109,7 +112,7 @@ export function MiningReport({ skills }: { skills: CheckedReview["premium"]["ear
       </header>
 
       <section>
-        <h2>Your best earning skills, highest average pay first</h2>
+        <h2>Your best paid skills, highest first</h2>
         {ranked.length === 0 && (
           <p className="none">Your CV does not show the skills this report covers yet. The market figures below still apply.</p>
         )}
@@ -151,15 +154,15 @@ export function MiningReport({ skills }: { skills: CheckedReview["premium"]["ear
       <section className="card">
         <h2>Joining data pays the most on average</h2>
         <p className="small">
-          Yearly pay before tax, across all industries in Perth. The bar is the published range and the dot is the average or
-          middle figure. Sources count pay in different ways and some samples are small, so treat these as a guide.
+          Published yearly pay ranges in Perth, before tax, all industries. Some samples are small, so treat these as a
+          guide.
         </p>
         <PayRanges skills={ALL_SKILLS} />
       </section>
 
       <div className="pair">
         <section className="card">
-          <h2>Mining keeps paying well above other work</h2>
+          <h2>Mining pays {abovePercent}% more than the average full time job</h2>
           <p className="small">Average full time week each May, before tax and without overtime.</p>
           <PayTrend />
           <p className="small">
@@ -168,10 +171,10 @@ export function MiningReport({ skills }: { skills: CheckedReview["premium"]["ear
         </section>
         <section className="card">
           <h2>WA mine sites have a record number of jobs</h2>
-          <p className="small">Full time positions on site. Part time hours are added together to make full positions.</p>
+          <p className="small">Full time positions on site, counted from total hours worked.</p>
           <JobsTrend />
           <p className="small">
-            Source: <SourceLink id="mines" /> and the earlier yearly digests listed below
+            Source: <SourceLink id="mines" /> and earlier yearly digests
           </p>
         </section>
       </div>
@@ -203,21 +206,24 @@ export function MiningReport({ skills }: { skills: CheckedReview["premium"]["ear
       <section className="sources">
         <h2>Where these figures come from</h2>
         <p>
-          Every market figure was read from the pages below on {CHECKED_ON}. The AI does not write or change them. They are a
+          Every market figure was read from its source page on {CHECKED_ON}. The AI does not write or change them. They are a
           general guide, not a pay offer or a forecast.
         </p>
         <FiguresTable />
-        <ul>
-          {Object.entries(SOURCES).map(([id, item]) => (
-            <li key={id}>
-              <a href={item.url} target="_blank" rel="noreferrer">
-                {item.publisher}
-              </a>
-              <strong>{item.title}</strong>
-              <span>{item.used}</span>
-            </li>
-          ))}
-        </ul>
+        <details className="figures">
+          <summary>See all {Object.keys(SOURCES).length} sources</summary>
+          <ul>
+            {Object.entries(SOURCES).map(([id, item]) => (
+              <li key={id}>
+                <a href={item.url} target="_blank" rel="noreferrer">
+                  {item.publisher}
+                </a>
+                <strong>{item.title}</strong>
+                <span>{item.used}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
       </section>
     </div>
   );

@@ -75,25 +75,27 @@ export function Result({ result, startAt, onRestart }: Props) {
         </Header>
         <div className="band">
           <div>
-            <p className="role">Your coaching for {targetRole}</p>
+            <p className="role">
+              {mode === "demo" ? "Alex's results" : "Your results"} for the job of {targetRole}
+            </p>
             <h1 ref={title} tabIndex={-1}>
               {review.summary}
             </h1>
           </div>
-          <EvidenceMeter checks={review.checks} onSelect={showClaim} />
+          <EvidenceMeter checks={review.checks} demo={mode === "demo"} onSelect={showClaim} />
         </div>
       </div>
 
       <main className="band workspace" data-view={view}>
         <div className="source" id="cv">
           <h2>Your CV</h2>
-          <p className="small">The highlighted words back up the advice. Select one to see where it is used.</p>
+          <p className="small">The highlighted words are the proof behind the suggestions. Select one to see where it is used.</p>
           <CvPaper cv={cv} checks={review.checks} active={active} onSelect={showClaim} />
         </div>
         <div className="advice">
           <div role="tablist" aria-label="Your results">
-            {tab("coaching", "Coaching")}
-            {tab("premium", "Blueprint")}
+            {tab("coaching", "What to fix")}
+            {tab("premium", "Ready to use drafts")}
             {tab("mining", "WA mining report")}
             {tab("cv", "Your CV")}
           </div>

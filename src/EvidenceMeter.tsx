@@ -1,14 +1,14 @@
 import type { Check } from "../shared/review.ts";
 import { Icon } from "./Icon.tsx";
 
-/** One bar for each check. Every bar and every flagged claim leads to the advice it belongs to. */
-export function EvidenceMeter({ checks, onSelect }: { checks: Check[]; onSelect: (check: Check) => void }) {
+/** One bar for each check. Every bar and every flagged claim leads to the suggestion it belongs to. */
+export function EvidenceMeter({ checks, demo, onSelect }: { checks: Check[]; demo: boolean; onSelect: (check: Check) => void }) {
   const flagged = checks.filter((check) => !check.passed);
 
   return (
     <section className="meter" aria-label="Evidence check">
       <p className="count">
-        <strong>{checks.length - flagged.length}</strong> of {checks.length} evidence checks passed
+        <strong>{checks.length - flagged.length}</strong> of {checks.length} suggestions passed the check
       </p>
       <div className="bars">
         {checks.map((check, i) => (
@@ -22,6 +22,13 @@ export function EvidenceMeter({ checks, onSelect }: { checks: Check[]; onSelect:
           />
         ))}
       </div>
+      <p className="meaning">
+        {flagged.length === 0
+          ? "Every quote and number was found in the CV or the job ad."
+          : `Their quotes and numbers were found in the CV or the job ad. ${flagged.length} had no proof${
+              demo ? ", because we planted them to test the check" : ""
+            }:`}
+      </p>
       {flagged.length > 0 && (
         <ul>
           {flagged.map((check) => (

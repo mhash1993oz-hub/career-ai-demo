@@ -10,7 +10,7 @@ export function Coaching({ review, trace }: { review: CheckedReview; trace: Trac
   return (
     <div role="tabpanel" id="coaching" aria-labelledby="tab-coaching">
       <section>
-        <h2>What to lead with</h2>
+        <h2>Your strongest points, to put first</h2>
         {review.strengths.map((item) => (
           <article key={item.check.id} id={item.check.id} className={`claim ${state(item.check.id) ?? ""}`}>
             <h3>{item.title}</h3>

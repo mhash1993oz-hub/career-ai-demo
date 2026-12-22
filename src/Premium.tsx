@@ -46,7 +46,7 @@ export function Premium({ premium, trace }: { premium: CheckedReview["premium"];
   return (
     <div role="tabpanel" id="premium" aria-labelledby="tab-premium">
       <p className="opened">
-        <strong>Everything in the premium blueprint is open here.</strong> In a paid product this part would unlock after
+        <strong>These drafts are a premium result, open in this version.</strong> In a paid product they would unlock after
         payment. No payment is taken.
       </p>
 

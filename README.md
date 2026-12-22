@@ -1,8 +1,8 @@
 # Career AI: improve your CV before you apply
 
-A coaching tool for job seekers. You add your CV (Curriculum Vitae) and the job you want, and it shows you what to lead with, what to fix and how to word it.
+An AI (Artificial Intelligence) coach for job seekers. It reads your CV (Curriculum Vitae) beside the job ad and suggests what to change: what to put first, what to reword and what to learn. A separate check then looks for proof of each quote and number in your CV, and flags anything it cannot find.
 
-AI (Artificial Intelligence) models are good at rewriting a CV. They are also good at quietly inventing a promotion, a percentage or a skill. This app checks the AI's quotes and numbers against your own CV first, to help you avoid claims you cannot back up.
+AI models are good at rewriting a CV. They are also good at quietly inventing a promotion, a percentage or a skill. The check is there to help you avoid claims you cannot back up.
 
 It is made for the person applying. It does not score, rank or select candidates for employers.
 
@@ -10,23 +10,29 @@ It is made for the person applying. It does not score, rank or select candidates
 
 This is a demonstration project. It is here to show the work, and it is not offered as a public service.
 
-![Start page showing a claim found in a CV and a claim that is not](docs/screenshots/start.png)
+![Start page showing one suggestion with proof in the CV and one with none](docs/screenshots/start.png)
 
 ## What it does
 
-![Results page with the evidence check, the CV and the advice side by side](docs/screenshots/coaching.png)
+![Results page with the check, the CV and the suggestions side by side](docs/screenshots/coaching.png)
 
 1. Takes your CV (pasted text, PDF, DOCX or TXT), the job you want and an optional job ad.
-2. Asks Google's Gemini model for free coaching and a premium blueprint.
+2. Asks Google's Gemini model for its suggestions.
 3. Rejects any answer that is not in the exact shape it asked for.
 4. Looks up every quote and number from the answer in your CV, and flags anything it cannot find.
-5. Shows your CV beside the advice. Select a claim to see the exact words that back it up.
+5. Shows your CV beside the suggestions. Select one to see the exact words that back it up.
 
-The **free coaching** covers what to lead with, what the job asks for and your next steps.
+You get three results:
 
-The **premium blueprint** covers a rewritten CV summary, a LinkedIn About section, clearer CV wording, a cover letter, types of employer to try, pay discussion tips, a learning plan and the WA (Western Australia) mining report below. It is open in this version so visitors can see all of it, and the project contains no payment code.
+| Result | What is in it |
+| --- | --- |
+| **What to fix** (free) | Your strongest points, what the job asks for line by line, and your next steps |
+| **Ready to use drafts** (premium) | A CV summary, clearer CV wording, a cover letter, a LinkedIn About section, types of employer to try, pay discussion tips and a learning plan |
+| **WA (Western Australia) mining report** (premium) | Your best paid skills, how mine sites use them and where jobs are growing |
 
-![Premium blueprint with one invented number flagged](docs/screenshots/premium.png)
+The premium results are open in this version so visitors can see all of them, and the project contains no payment code.
+
+![Ready to use drafts with one invented number flagged](docs/screenshots/premium.png)
 
 ## The WA mining report
 
@@ -40,6 +46,8 @@ The AI picks the skills and suggests the next move. It never writes a market fig
 
 Sources include the Australian Bureau of Statistics, the WA Department of Mines, Petroleum and Exploration, Indeed, SEEK, Robert Half, PayScale and a Perth recruiter's guide. Where salary sources disagree, the report shows each range instead of picking one.
 
+The graphs use pure black words and lines on pure white, with blue kept for the value that matters most. Each title states the finding, and the lines are named where they end, so there is no legend to match up.
+
 ## Try it in demo mode
 
 You need [Node.js](https://nodejs.org) 22.18 or later. No key or account is needed.
@@ -51,7 +59,7 @@ npm start
 
 Open http://127.0.0.1:3000 and press the button.
 
-Demo mode uses a made up CV and a prewritten answer, so it makes no AI call and costs nothing. The evidence check runs for real. Two false claims are planted in the answer on purpose, and the check catches both.
+Demo mode uses a made up CV and a prewritten answer, so it makes no AI call and costs nothing. The evidence check runs for real. Two false claims are planted in the suggestions on purpose, and the check catches both.
 
 To put the demo on a website, run `npm run build:static` and upload the `dist-static` folder to any web host. It needs no server and no key.
 
@@ -80,7 +88,7 @@ flowchart LR
 | Web server | `server/app.ts` | Input limits, request limits and safe error messages |
 | Market figures | `shared/market.ts` | Pay and job figures for WA mining, each with its source |
 | Made up sample | `shared/demo.ts` | The CV, job ad and prewritten answer used in demo mode |
-| Page | `src/` | Start page, coaching, premium blueprint and mining report, built with React |
+| Page | `src/` | Start page, the three results and the graphs, built with React |
 
 ## Safety choices
 

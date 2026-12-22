@@ -76,7 +76,7 @@ export const DEMO_REVIEW: Review = {
       requirement: "SQL",
       status: "missing",
       evidence: "",
-      suggestion: "Complete a short SQL course and practise on public maintenance data before you add this skill.",
+      suggestion: "SQL is the language used to pull data from databases. Take a short course and practise on public maintenance data before you add this skill.",
     },
     {
       requirement: "Heavy equipment maintenance knowledge",

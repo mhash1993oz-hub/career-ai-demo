@@ -44,7 +44,7 @@ export function App() {
       <footer>
         <p className="band">
           Career AI is a skills demonstration by <a href="https://koalabots.com.au">Koalabots</a>, a data and AI business in
-          Perth. It has no database and does not save CVs. AI advice can be wrong, so check it before you use it.
+          Perth. It has no database and does not save CVs. AI suggestions can be wrong, so check them before you use them.
         </p>
       </footer>
     </>

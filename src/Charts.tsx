@@ -14,6 +14,20 @@ function Tip({ children }: { children: ReactNode }) {
   return <span className="tip">{children}</span>;
 }
 
+/** Says what each colour in a graph stands for: "main" is blue, "other" is grey and "dot" is the black dot. */
+export function Key({ items }: { items: Partial<Record<"main" | "other" | "dot", string>> }) {
+  return (
+    <p className="key">
+      {Object.entries(items).map(([mark, label]) => (
+        <span key={mark}>
+          <i className={mark} />
+          {label}
+        </span>
+      ))}
+    </p>
+  );
+}
+
 const PAY_AXIS = { low: 60_000, high: 200_000, ticks: [80_000, 120_000, 160_000, 200_000] };
 
 /** One line for each published pay range, on one shared scale. */
@@ -21,6 +35,7 @@ export function PayRanges({ skills }: { skills: SkillId[] }) {
   const at = (value: number) => percent(value, PAY_AXIS.low, PAY_AXIS.high);
   return (
     <div className="ranges">
+      <Key items={{ main: "Indeed", other: "Other sources", dot: "Average or middle, shown on the right" }} />
       {skills.map((id) => (
         <div className="range-group" key={id}>
           <h4>{SKILLS[id].role}</h4>
@@ -37,7 +52,7 @@ export function PayRanges({ skills }: { skills: SkillId[] }) {
                   {range.middle && ` ${i === 0 ? "Average" : "Middle"} ${dollars(range.middle)}`}
                 </Tip>
               </span>
-              <span className="range-value">{range.middle ? thousands(range.middle) : "Range only"}</span>
+              <span className="range-value">{range.middle && thousands(range.middle)}</span>
             </div>
           ))}
         </div>
@@ -62,52 +77,50 @@ const LINES = [
   { key: "wa", label: "All jobs, WA" },
   { key: "australia", label: "All jobs, Australia" },
 ] as const;
-const WEEKLY_AXIS = { low: 1500, high: 3500, ticks: [1500, 2000, 2500, 3000, 3500] };
+const WEEKLY_TOP = 3500;
+const WEEKLY_TICKS = [0, 1000, 2000, 3000];
 
-/** Average weekly pay over time. The lines are stretched to fit, and the labels are normal text on top. */
+/**
+ * Average weekly pay over time. The scale starts at zero, so the gap between the lines is the true gap in pay.
+ * Each line is named at its end, so there is no legend to match up.
+ */
 export function PayTrend() {
   const last = WEEKLY_PAY.length - 1;
   const x = (i: number) => (i / last) * 100;
-  const y = (value: number) => 100 - ((value - WEEKLY_AXIS.low) / (WEEKLY_AXIS.high - WEEKLY_AXIS.low)) * 100;
+  const y = (value: number) => 100 - (value / WEEKLY_TOP) * 100;
   return (
-    <div className="trend">
-      <ul className="legend">
-        {LINES.map(({ key, label }) => (
-          <li key={key} className={key}>
-            {label}
-          </li>
-        ))}
-      </ul>
-      <div className="plot">
-        {WEEKLY_AXIS.ticks.map((tick) => (
-          <span className="grid" key={tick} style={{ top: `${y(tick)}%` }}>
-            {dollars(tick)}
-          </span>
-        ))}
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {LINES.map(({ key }) => (
-            <polyline key={key} className={key} points={WEEKLY_PAY.map((row, i) => `${x(i)},${y(row[key])}`).join(" ")} />
-          ))}
-        </svg>
+    <div className="plot">
+      {WEEKLY_TICKS.map((tick) => (
+        <span className="axis-label" key={tick} style={{ top: `${y(tick)}%` }}>
+          {dollars(tick)}
+        </span>
+      ))}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {LINES.map(({ key }) => (
-          <span key={key} className={`end ${key}`} style={{ top: `${y(WEEKLY_PAY[last]![key])}%` }}>
-            {dollars(WEEKLY_PAY[last]![key])}
-          </span>
+          <polyline key={key} className={key} points={WEEKLY_PAY.map((row, i) => `${x(i)},${y(row[key])}`).join(" ")} />
         ))}
-        {WEEKLY_PAY.map((row, i) => (
-          <span className="hit" key={row.year} style={{ left: `${x(i)}%` }} tabIndex={0}>
-            <Tip>
-              <strong>May {row.year}</strong>
-              {LINES.map(({ key, label }) => (
-                <span key={key}>
-                  {label} <b>{dollars(row[key])}</b>
-                </span>
-              ))}
-            </Tip>
-            <span className="tick">{row.year}</span>
-          </span>
-        ))}
-      </div>
+      </svg>
+      {LINES.map(({ key, label }) => (
+        <span key={key} className={`end ${key}`} style={{ top: `${y(WEEKLY_PAY[last]![key])}%` }}>
+          {label} <b>{dollars(WEEKLY_PAY[last]![key])}</b>
+        </span>
+      ))}
+      {WEEKLY_PAY.map((row, i) => (
+        <span className="hit" key={row.year} style={{ left: `${x(i)}%` }} tabIndex={0}>
+          <Tip>
+            <strong>May {row.year}</strong>
+            {LINES.map(({ key, label }) => (
+              <span key={key}>
+                {label} <b>{dollars(row[key])}</b>
+              </span>
+            ))}
+            <span>
+              Mining above all jobs <b>{Math.round((row.mining / row.australia - 1) * 100)}%</b>
+            </span>
+          </Tip>
+          <span className="tick">{row.year}</span>
+        </span>
+      ))}
     </div>
   );
 }
@@ -116,17 +129,20 @@ export function PayTrend() {
 export function JobsTrend() {
   const top = Math.max(...MINE_JOBS.map((row) => row.jobs));
   return (
-    <ol className="columns">
-      {MINE_JOBS.map((row) => (
-        <li key={row.year}>
-          <span className="stack">
-            <b>{count(row.jobs)}</b>
-            <span className="column" style={{ height: `${(row.jobs / top) * 90}%` }} />
-          </span>
-          {row.year}
-        </li>
-      ))}
-    </ol>
+    <>
+      <Key items={{ main: "Latest year", other: "Earlier years" }} />
+      <ol className="columns">
+        {MINE_JOBS.map((row) => (
+          <li key={row.year}>
+            <span className="stack">
+              <b>{count(row.jobs)}</b>
+              <span className="column" style={{ height: `${(row.jobs / top) * 90}%` }} />
+            </span>
+            {row.year}
+          </li>
+        ))}
+      </ol>
+    </>
   );
 }
 
@@ -137,24 +153,27 @@ const CHANGE_AXIS = { low: -2_000, high: 9_500 };
 export function JobsChange() {
   const at = (value: number) => percent(value, CHANGE_AXIS.low, CHANGE_AXIS.high);
   return (
-    <ul className="changes">
-      {JOB_CHANGE.map(({ mineral, jobs, change }) => {
-        const [from, to] = change < 0 ? [change, 0] : [0, change];
-        return (
-          <li key={mineral}>
-            <span className="mineral">
-              <strong>{mineral}</strong> {count(jobs)} positions now
-            </span>
-            <span className="swing">
-              <span className="zero" style={{ left: at(0) }} />
-              <span className={change < 0 ? "bar down" : "bar"} style={{ left: at(from), right: `calc(100% - ${at(to)})` }} />
-              <b style={{ left: at(to) }}>
-                {change < 0 ? "Down" : "Up"} {count(Math.abs(change))}
-              </b>
-            </span>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <Key items={{ main: "More jobs", other: "Fewer jobs" }} />
+      <ul className="changes">
+        {JOB_CHANGE.map(({ mineral, jobs, change }) => {
+          const [from, to] = change < 0 ? [change, 0] : [0, change];
+          return (
+            <li key={mineral}>
+              <span className="mineral">
+                <strong>{mineral}</strong> {count(jobs)} positions now
+              </span>
+              <span className="swing">
+                <span className="zero" style={{ left: at(0) }} />
+                <span className={change < 0 ? "bar down" : "bar"} style={{ left: at(from), right: `calc(100% - ${at(to)})` }} />
+                <b style={{ left: at(to) }}>
+                  {change < 0 ? "Down" : "Up"} {count(Math.abs(change))}
+                </b>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }

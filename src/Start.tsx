@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { SKILLS } from "../shared/market.ts";
 import type { AppInfo } from "../shared/review.ts";
-import { ALL_SKILLS, averagePay, thousands } from "./Charts.tsx";
+import { ALL_SKILLS, averagePay, Key, thousands } from "./Charts.tsx";
 import { CvForm } from "./CvForm.tsx";
 import { CvPaper } from "./CvPaper.tsx";
 import { Header } from "./Header.tsx";
@@ -15,22 +15,32 @@ interface Props {
   onSubmit: (form: FormData, view?: View) => void;
 }
 
-const FREE = ["What to lead with", "What the job asks for, line by line", "Your next steps"];
-const PREMIUM = [
-  "Your WA mining pay and jobs report",
-  "Your CV summary, rewritten",
-  "Your LinkedIn About section",
-  "Clearer wording for your CV",
-  "A cover letter for this job",
-  "Types of employer to try",
-  "Preparing for your pay discussion",
-  "Your learning plan",
+/** The three results, named the same way as the tabs that show them. */
+const RESULTS: { view: View; title: string; price: string; items: string[] }[] = [
+  {
+    view: "coaching",
+    title: "What to fix",
+    price: "Free",
+    items: ["Your strongest points, to put first", "What the job asks for, line by line", "Your next steps, in order"],
+  },
+  {
+    view: "premium",
+    title: "Ready to use drafts",
+    price: "Premium",
+    items: ["A new CV summary and clearer wording", "A cover letter for this job", "Your LinkedIn About section", "Pay discussion tips and a learning plan"],
+  },
+  {
+    view: "mining",
+    title: "WA mining report",
+    price: "Premium",
+    items: ["Your best paid skills, from Perth adverts", "How WA (Western Australia) mine sites use them", "Where jobs are growing"],
+  },
 ];
 
-/** A picture of the main idea: advice pinned to the words that prove it. */
+/** A picture of the main idea: a suggestion pinned to the words that prove it, and one with no proof. */
 function HeroPicture() {
   return (
-    <div className="picture" role="img" aria-label="A CV with one claim found in the text and one claim not found">
+    <div className="picture" role="img" aria-label="A CV with one suggestion backed by its words and one with no proof">
       <div className="sheet">
         <p className="name">Alex Example</p>
         <p>Maintenance Planner, Perth WA</p>
@@ -42,7 +52,7 @@ function HeroPicture() {
         <p className="note good">
           <Icon name="tick" />
           <span>
-            <strong>You already compare plan with actual</strong> Found in your CV
+            Suggestion: <strong>Lead with your Excel report</strong> Proof found in your CV
           </span>
         </p>
         <p>Did the monthly parts report by hand from three different systems.</p>
@@ -50,15 +60,25 @@ function HeroPicture() {
         <p className="note bad">
           <Icon name="cross" />
           <span>
-            <strong>You cut downtime by 30 per cent</strong> Not in your CV
+            Suggestion: <strong>Say you cut downtime by 30 per cent</strong> No proof in your CV, so it is flagged
           </span>
         </p>
-        <p className="heading">Education</p>
-        <p>Certificate IV in Engineering, Example TAFE</p>
       </div>
     </div>
   );
 }
+
+const HOW = [
+  { title: "You add two things", text: "Your CV and the ad for the job you want." },
+  {
+    title: "The AI suggests changes",
+    text: "It compares the two, then suggests what to put first, what to reword and what to learn. It must quote your CV for each strength.",
+  },
+  {
+    title: "Every quote and number is checked",
+    text: "Separate code looks for each one in your CV. If the words are not there, you see a red flag before you use them.",
+  },
+];
 
 /** A first look at the WA mining report, using the same figures as the report itself. */
 function EarningsPreview({ children }: { children: ReactNode }) {
@@ -66,21 +86,21 @@ function EarningsPreview({ children }: { children: ReactNode }) {
   return (
     <section className="band earnings">
       <div>
-        <h2>See how your skills pay off in WA mining</h2>
+        <h2>See how your skills pay off in mining</h2>
         <p>
-          The report finds up to three skills in your CV that WA mining needs. It shows how mine sites use them, average
-          Perth pay and where the jobs are growing. Every market figure links to its source.
+          The report finds up to three skills in your CV that WA mine sites use. It then shows the
+          average pay for each one and where the jobs are growing. Every market figure links to its source.
         </p>
         {children}
       </div>
       <div>
-        <h3>Average advertised pay in Perth, all industries</h3>
+        <h3>Data engineers are offered the most of these three roles</h3>
+        <p className="small">Average advertised pay in Perth, all industries, yearly before tax</p>
+        <Key items={{ main: "Highest paid", other: "The other two" }} />
         <ul>
           {ALL_SKILLS.map((id) => (
             <li key={id}>
-              <span>
-                {SKILLS[id].name} <small>{SKILLS[id].role}</small>
-              </span>
+              <span>{SKILLS[id].role}</span>
               <span className="pay-bar" style={{ width: `${(averagePay(id) / most) * 100}%` }} />
               <b>{thousands(averagePay(id))}</b>
             </li>
@@ -102,17 +122,17 @@ export function Start({ info, busy, error, onSubmit }: Props) {
           <div>
             <h1>Improve your CV before you apply</h1>
             <p className="lead">
-              Add your CV and the job you want. You get coaching on what to lead with, what to fix and how to word it.
-              Quotes and numbers are checked against your own CV, to help you avoid claims you cannot back up.
+              An AI (Artificial Intelligence) coach reads your CV (Curriculum Vitae) beside the job ad and suggests what to
+              change. A separate check then looks for proof in your CV, and flags any quote or number it cannot find.
             </p>
             {demo && (
               <>
                 <button className="primary" disabled={busy} onClick={() => onSubmit(new FormData())}>
-                  See Alex's coaching <Icon name="arrow" />
+                  See Alex's results <Icon name="arrow" />
                 </button>
                 <p className="small">
-                  This is a demonstration. Alex is made up and the advice is prewritten, so no AI model is called. The
-                  evidence check is real, and two false claims are planted for it to catch.
+                  This is a demonstration. Alex is made up and the suggestions were written in advance, so no AI runs
+                  here. The check is real, and we planted two false claims for it to catch.
                 </p>
               </>
             )}
@@ -133,6 +153,46 @@ export function Start({ info, busy, error, onSubmit }: Props) {
 
       {info?.mode === "live" && <CvForm busy={busy} error={error} onSubmit={onSubmit} />}
 
+      <section className="band how">
+        <h2>How it works</h2>
+        <ol>
+          {HOW.map(({ title, text }) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="outputs">
+        <div className="band">
+          <h2>What you get back</h2>
+          <ul className="results">
+            {RESULTS.map(({ view, title, price, items }) => (
+              <li key={view}>
+                <h3>
+                  {title} <span className="tag">{price}</span>
+                </h3>
+                <ul>
+                  {items.map((item) => (
+                    <li key={item}>
+                      <Icon name="tick" /> {item}
+                    </li>
+                  ))}
+                </ul>
+                {demo && (
+                  <button className="text" disabled={busy} onClick={() => onSubmit(new FormData(), view)}>
+                    Open Alex's example <Icon name="arrow" />
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+          {demo && <p className="small">The premium parts are open in this demonstration. No payment is taken.</p>}
+        </div>
+      </section>
+
       <EarningsPreview>
         {demo && (
           <button className="primary" disabled={busy} onClick={() => onSubmit(new FormData(), "mining")}>
@@ -142,8 +202,8 @@ export function Start({ info, busy, error, onSubmit }: Props) {
       </EarningsPreview>
 
       {demo && (
-        <section className="band inputs">
-          <h2>What Alex put in</h2>
+        <details className="band inputs">
+          <summary>See the CV and job ad Alex used</summary>
           <div>
             <h3>The CV</h3>
             <CvPaper cv={info.sample.cv} />
@@ -152,34 +212,8 @@ export function Start({ info, busy, error, onSubmit }: Props) {
             <h3>The job ad for {info.sample.targetRole}</h3>
             <CvPaper cv={info.sample.jobAd} />
           </div>
-        </section>
+        </details>
       )}
-
-      <section className="band outputs">
-        <h2>What you get back</h2>
-        <div>
-          <h3>Free coaching</h3>
-          <ul>
-            {FREE.map((item) => (
-              <li key={item}>
-                <Icon name="tick" /> {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="premium">
-          <h3>
-            Premium blueprint <span className="tag">Open in this version</span>
-          </h3>
-          <ul>
-            {PREMIUM.map((item) => (
-              <li key={item}>
-                <Icon name="tick" /> {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
     </>
   );
 }
