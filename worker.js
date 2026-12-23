@@ -1,7 +1,12 @@
 // Serves the built Career AI demo at koalabots.com.au/career-ai/.
 // The files come from one fixed commit, and each is checked against its fingerprint before it is sent.
 const BASE = "/career-ai/";
-const SOURCE = "https://cdn.jsdelivr.net/gh/mhash1993oz-hub/career-ai-demo@b410851b2b9c13abe43826515e6abfcf01b9a986/career-ai/";
+const COMMIT = "b410851b2b9c13abe43826515e6abfcf01b9a986";
+// The second address is used only when the first cannot supply a file.
+const SOURCES = [
+  "https://cdn.jsdelivr.net/gh/mhash1993oz-hub/career-ai-demo@" + COMMIT + "/career-ai/",
+  "https://raw.githubusercontent.com/mhash1993oz-hub/career-ai-demo/" + COMMIT + "/career-ai/",
+];
 
 // File name: content type and SHA-256 fingerprint.
 const FILES = {
@@ -35,6 +40,16 @@ async function fingerprint(bytes) {
   return [...hash].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+async function load(name, expected) {
+  for (const source of SOURCES) {
+    const response = await fetch(source + name, { cf: { cacheEverything: true } }).catch(() => null);
+    if (!response?.ok) continue;
+    const bytes = await response.arrayBuffer();
+    if ((await fingerprint(bytes)) === expected) return bytes;
+  }
+  return null;
+}
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
@@ -45,11 +60,8 @@ export default {
     if (!Object.hasOwn(FILES, name)) return plain("Page not found", 404);
 
     const [type, expected] = FILES[name];
-    const source = await fetch(SOURCE + name, { cf: { cacheEverything: true } });
-    const bytes = await source.arrayBuffer();
-    if (!source.ok || (await fingerprint(bytes)) !== expected) {
-      return plain("The demo is not available right now. Please try again soon.", 502);
-    }
+    const bytes = await load(name, expected);
+    if (!bytes) return plain("The demo is not available right now. Please try again soon.", 502);
     return new Response(request.method === "HEAD" ? null : bytes, {
       headers: {
         ...HEADERS,
