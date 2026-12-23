@@ -1,19 +1,21 @@
 // Serves the built Career AI demo at koalabots.com.au/career-ai/.
 // The files come from one fixed commit, and each is checked against its fingerprint before it is sent.
 const BASE = "/career-ai/";
-const SOURCE = "https://cdn.jsdelivr.net/gh/mhash1993oz-hub/career-ai-demo@0ac8170117e944d15bfd9089801ebe26b42dd3a8/career-ai/";
+const SOURCE = "https://cdn.jsdelivr.net/gh/mhash1993oz-hub/career-ai-demo@b410851b2b9c13abe43826515e6abfcf01b9a986/career-ai/";
 
 // File name: content type and SHA-256 fingerprint.
 const FILES = {
-  "index.html": ["text/html; charset=utf-8", "662cf8b50d1080e408c523b5d469a5bd934f312ddea9ecd4ffb93d67ab821042"],
-  "assets/check-Ce4cxMyp.js": ["text/javascript; charset=utf-8", "e9a0e0970a3b0a27533a9c214e955675c69252ac41087b8e50bc50df0a7a8139"],
-  "assets/demo-BPaIf_DF.js": ["text/javascript; charset=utf-8", "27549625507a95b26b7d9876091324f61885d3deda52254ec81cdbda7fd9d90d"],
+  "index.html": ["text/html; charset=utf-8", "3821c764ee414dcecc0b93d36207647e096abbbea88277e38289544173b059ca"],
+  "assets/check-CzxlHdB-.js": ["text/javascript; charset=utf-8", "66b04623cae7f2c88c196b312906bcfa67ca06d88006a241f48ae1af210b4d2b"],
+  "assets/demo-4-vN3tSU.js": ["text/javascript; charset=utf-8", "723cf57fd6c068703c9a27e4b1d5ef9aa459a722743d64332d99700fab9571c6"],
   "assets/ibm-plex-sans-latin-400-normal-CDDApCn2.woff2": ["font/woff2", "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"],
   "assets/ibm-plex-sans-latin-400-normal-CYLoc0-x.woff": ["font/woff", "828907bfd14855c880789878bd2b38ffd284a6c27c8b80f6069900f70dae3901"],
+  "assets/ibm-plex-sans-latin-500-normal-6ng42L7E.woff2": ["font/woff2", "0717336fb31fcdcde4b8deb3675bb4a0f7f6d484864afcd6751ac29975962203"],
+  "assets/ibm-plex-sans-latin-500-normal-BgVn5rGT.woff": ["font/woff", "8d2c7b2eca91869d447851a9c8bd07edf629b26025eacb882291e03b384b4e35"],
   "assets/ibm-plex-sans-latin-600-normal-Cu4Hd6ag.woff": ["font/woff", "7861a349af1e925a80d56547c2c9e0b1e9f6a9002a9a6867351da2f05122ad21"],
   "assets/ibm-plex-sans-latin-600-normal-CuJfVYMP.woff2": ["font/woff2", "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"],
-  "assets/index-BwvdYSez.js": ["text/javascript; charset=utf-8", "f7da49318267b5f1a5a909eb867197d267f0a3113e31a6e0de8110c0f089867c"],
-  "assets/index-DfMy4Bo6.css": ["text/css; charset=utf-8", "dc9d59d5b3276e640636f8a096c9d4cadffb49e572c616379e55c907b1254c92"],
+  "assets/index-Bmls-cOb.js": ["text/javascript; charset=utf-8", "3f7a9056fa6677a8e39a4ad252cbcc657550572f588cdae776613a0d559f3edd"],
+  "assets/index-nQTPkcP2.css": ["text/css; charset=utf-8", "e962318dd031b672b38f6e9073288a25c5da1c5f259f40de57efdd83c779c86d"],
 };
 
 const HEADERS = {
